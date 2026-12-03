@@ -541,9 +541,11 @@
       left: 0;
       bottom: 0;
       height: 2px;
-      width: 0;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
       background: #e0182f;
-      transition: width .2s;
+      transition: transform .2s, opacity .3s;
       z-index: 5
     }
 
@@ -1754,7 +1756,9 @@
 
       function updateDoorCanvases() {
         const im = imgs[DOOR_FRAME] || imgs[220] || imgs[200];
-        if (!im || !im.naturalWidth) return;
+        const iw = im ? (im.naturalWidth || im.width) : 0;
+        const ih = im ? (im.naturalHeight || im.height) : 0;
+        if (!im || !iw || !ih) return;
         const w = innerWidth, h = innerHeight;
         const d = isMobilePerf ? 1 : Math.min(devicePixelRatio || 1, 2);
         const doorCanvasLeft = document.getElementById('doorCanvasLeft');
@@ -1772,8 +1776,8 @@
           const ctxL = doorCanvasLeft.getContext('2d');
           const ctxR = doorCanvasRight.getContext('2d');
 
-          const s = Math.max(fullW / im.naturalWidth, fullH / im.naturalHeight);
-          const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+          const s = Math.max(fullW / iw, fullH / ih);
+          const dw = iw * s, dh = ih * s;
           const dx = (fullW - dw) / 2, dy = (fullH - dh) / 2;
 
           ctxL.drawImage(im, dx, dy, dw, dh);
@@ -1788,9 +1792,9 @@
         return new Promise(res => {
           const im = new Image(); im.decoding = 'async';
           im.onload = () => {
-            const finish = () => {
-              imgs[i] = im;
-              bar.style.width = (++loaded / COUNT * 100) + '%';
+            const finish = (bitmap) => {
+              imgs[i] = bitmap || im;
+              bar.style.transform = `scaleX(${++loaded / COUNT})`;
               if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
                 updateDoorCanvases();
               }
@@ -1800,15 +1804,17 @@
               }
               res();
             };
-            if (typeof im.decode === 'function') {
-              im.decode().then(finish, finish);
+            if (typeof createImageBitmap === 'function') {
+              createImageBitmap(im).then(finish, () => finish(im));
+            } else if (typeof im.decode === 'function') {
+              im.decode().then(() => finish(im), () => finish(im));
             } else {
-              finish();
+              finish(im);
             }
           };
           im.onerror = () => {
             imgs[i] = im;
-            bar.style.width = (++loaded / COUNT * 100) + '%';
+            bar.style.transform = `scaleX(${++loaded / COUNT})`;
             res();
           };
           im.src = FRAMES + String(i).padStart(3, '0') + EXT;
@@ -1849,12 +1855,14 @@
       }
       function draw(i) {
         i = Math.round(i);
+        const hasDims = (img) => img && (img.naturalWidth || img.width) > 0;
         let im = imgs[i];
-        if (!im || !im.naturalWidth) { for (let k = 1; k < COUNT && !(im && im.naturalWidth); k++) im = imgs[i - k] || imgs[i + k]; }   // nearest loaded frame
-        if (!im || !im.naturalWidth || i === drawn) return;
+        if (!hasDims(im)) { for (let k = 1; k < COUNT && !hasDims(im); k++) im = imgs[i - k] || imgs[i + k]; }   // nearest loaded frame
+        if (!hasDims(im) || i === drawn) return;
         drawn = i;
-        const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+        const cw = cv.width, ch = cv.height, s = Math.max(cw / iw, ch / ih);
+        const w = iw * s, h = ih * s;
         ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
       }
       window.drawHeroFrame = draw;

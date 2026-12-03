@@ -53,37 +53,40 @@
      ========================================================================== */
   let currentDockLabel = '';
   let currentDockDark = null;
+  let cachedDockPill = null;
+  let cachedDockEl = null;
+  let cachedHeroPill = null;
+  let cachedHeroPillLabel = null;
+  let cachedCardSection = null;
+  let dockCacheReady = false;
 
   function setDockState(label, isDark) {
-    const dockPill = document.getElementById('suho-dock-label') || document.querySelector('.suho-dock-current-section');
-    const dock = document.getElementById('suho-floating-dock') || document.querySelector('.suho-floating-dock-container');
-    const heroPill = document.getElementById('pill');
-    const heroPillLabel = document.getElementById('pillLabel');
+    if (currentDockLabel === label && currentDockDark === isDark) return;
 
-    if (dockPill && currentDockLabel !== label) {
-      dockPill.textContent = label;
+    if (!dockCacheReady) {
+      cachedDockPill = document.getElementById('suho-dock-label') || document.querySelector('.suho-dock-current-section');
+      cachedDockEl = document.getElementById('suho-floating-dock') || document.querySelector('.suho-floating-dock-container');
+      cachedHeroPill = document.getElementById('pill');
+      cachedHeroPillLabel = document.getElementById('pillLabel');
+      cachedCardSection = document.getElementById('suho-card-menu-current-section');
+      dockCacheReady = true;
     }
-    if (heroPillLabel) {
-      heroPillLabel.textContent = label;
-    }
-    const cardCurrentSection = document.getElementById('suho-card-menu-current-section');
-    if (cardCurrentSection) {
-      cardCurrentSection.textContent = label;
-    }
-    currentDockLabel = label;
 
-    if (dock && currentDockDark !== isDark) {
-      if (isDark) {
-        dock.classList.add('is-dark');
-      } else {
-        dock.classList.remove('is-dark');
+    if (currentDockLabel !== label) {
+      if (cachedDockPill) cachedDockPill.textContent = label;
+      if (cachedHeroPillLabel) cachedHeroPillLabel.textContent = label;
+      if (cachedCardSection) cachedCardSection.textContent = label;
+      currentDockLabel = label;
+    }
+
+    if (currentDockDark !== isDark) {
+      if (cachedDockEl) cachedDockEl.classList.toggle('is-dark', Boolean(isDark));
+      if (cachedHeroPill) {
+        cachedHeroPill.classList.remove('hide');
+        cachedHeroPill.classList.toggle('light', !isDark);
       }
+      currentDockDark = isDark;
     }
-    if (heroPill) {
-      heroPill.classList.remove('hide');
-      heroPill.classList.toggle('light', !isDark);
-    }
-    currentDockDark = isDark;
   }
 
   function initLenisScroll() {
@@ -1401,56 +1404,44 @@
     flipTl.to({}, { duration: 0.08 }, 0.62);
 
     // Phase 3: 0.70 -> 0.82 Card lifts off and tilts into 3D perspective
-    flipTl.to(
-      faceShorts,
-      {
-        transform: 'perspective(1400px) rotate(-4.5deg) rotateY(18deg) scale(0.72)',
-        borderRadius: '26px',
-        boxShadow: '0 3.5rem 7rem rgba(2, 2, 6, 0.62)',
-        ease: 'power2.inOut',
-        duration: 0.12
-      },
-      0.70
-    );
+    const shortsLiftProps = {
+      transform: 'perspective(1400px) rotate(-4.5deg) rotateY(18deg) scale(0.72)',
+      borderRadius: '26px',
+      ease: 'power2.inOut',
+      duration: 0.12
+    };
+    if (!isCompactPerf) shortsLiftProps.boxShadow = '0 3.5rem 7rem rgba(2, 2, 6, 0.62)';
+    flipTl.to(faceShorts, shortsLiftProps, 0.70);
 
     // Phase 4: 0.82 -> 0.88 Front face flips edge-on (18deg -> 90deg)
-    flipTl.to(
-      faceShorts,
-      {
-        transform: 'perspective(1400px) rotate(0deg) rotateY(90deg) scale(0.62)',
-        borderRadius: '26px',
-        boxShadow: '0 3.5rem 7rem rgba(2, 2, 6, 0.62)',
-        ease: 'power1.in',
-        duration: 0.06
-      },
-      0.82
-    );
+    const shortsEdgeProps = {
+      transform: 'perspective(1400px) rotate(0deg) rotateY(90deg) scale(0.62)',
+      borderRadius: '26px',
+      ease: 'power1.in',
+      duration: 0.06
+    };
+    if (!isCompactPerf) shortsEdgeProps.boxShadow = '0 3.5rem 7rem rgba(2, 2, 6, 0.62)';
+    flipTl.to(faceShorts, shortsEdgeProps, 0.82);
 
     // TURNING POINT at 0.88:
     flipTl.set(faceShorts, { autoAlpha: 0 }, 0.88);
-    flipTl.set(
-      facePersonal,
-      {
-        autoAlpha: 1,
-        transform: 'perspective(1400px) rotate(0deg) rotateY(-90deg) scale(0.62)',
-        borderRadius: '26px',
-        boxShadow: '0 3.5rem 7rem rgba(2, 2, 6, 0.62)'
-      },
-      0.88
-    );
+    const personalStartProps = {
+      autoAlpha: 1,
+      transform: 'perspective(1400px) rotate(0deg) rotateY(-90deg) scale(0.62)',
+      borderRadius: '26px'
+    };
+    if (!isCompactPerf) personalStartProps.boxShadow = '0 3.5rem 7rem rgba(2, 2, 6, 0.62)';
+    flipTl.set(facePersonal, personalStartProps, 0.88);
 
     // Phase 5: 0.88 -> 0.94 Back face flips from -90deg into view (rotateY: -90deg -> 0deg)
-    flipTl.to(
-      facePersonal,
-      {
-        transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(0.72)',
-        borderRadius: '26px',
-        boxShadow: '0 3.5rem 7rem rgba(2, 2, 6, 0.62)',
-        ease: 'power1.out',
-        duration: 0.06
-      },
-      0.88
-    );
+    const personalFlipProps = {
+      transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(0.72)',
+      borderRadius: '26px',
+      ease: 'power1.out',
+      duration: 0.06
+    };
+    if (!isCompactPerf) personalFlipProps.boxShadow = '0 3.5rem 7rem rgba(2, 2, 6, 0.62)';
+    flipTl.to(facePersonal, personalFlipProps, 0.88);
 
     if (coverMedia) {
       flipTl.to(coverMedia, { y: 0, opacity: 1, duration: 0.06 }, 0.88);
@@ -1460,17 +1451,14 @@
     }
 
     // Phase 6: 0.94 -> 0.98 Expands fullscreen flat
-    flipTl.to(
-      facePersonal,
-      {
-        transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(1)',
-        borderRadius: '0px',
-        boxShadow: '0 0 0 rgba(0, 0, 0, 0)',
-        ease: 'power2.inOut',
-        duration: 0.04
-      },
-      0.94
-    );
+    const personalExpandProps = {
+      transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(1)',
+      borderRadius: '0px',
+      ease: 'power2.inOut',
+      duration: 0.04
+    };
+    if (!isCompactPerf) personalExpandProps.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
+    flipTl.to(facePersonal, personalExpandProps, 0.94);
 
     // Phase 7: 0.98 -> 1.00 Hold flat black before handing off to personal-films
     flipTl.to({}, { duration: 0.02 }, 0.98);

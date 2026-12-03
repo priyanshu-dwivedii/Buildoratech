@@ -4359,6 +4359,9 @@ main.page-content-wrapper .cover-char,
   .hero-door-leaf,
   [data-shift-face],
   .personal-films-gallery,
+  .tokyo-gallery,
+  .gallery,
+  .tokyo-gallery-item,
   .coverflow-card,
   .client-trust-module-scss-module__Quy3sa__creator {
     will-change: transform !important;
