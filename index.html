@@ -1873,6 +1873,10 @@
       const GL = '!<>-_\\/[]{}=+*^?#abcdefghijklmnop'; let scr = 0;
       function swap(to) {
         if (!wordEl) return;
+        if (isMobilePerf) {
+          wordEl.textContent = to;
+          return;
+        }
         const from = wordEl.textContent.replace(/\s+$/, ''), len = Math.max(from.length, to.length);
         const q = [...Array(len)].map((_, i) => ({ f: from[i] || '', t: to[i] || '', s: Math.random() * 12 | 0, e: 12 + Math.random() * 16 | 0 }));
         cancelAnimationFrame(scr); let fr = 0;
