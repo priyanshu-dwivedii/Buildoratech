@@ -1210,8 +1210,12 @@
           card.style.transform = transform;
           card.style.opacity = opacity;
           card.style.zIndex = zIndex;
-          card.style.filter = filter;
-          card.style.boxShadow = shadow;
+          if (!isCompactPerf) {
+            card.style.filter = filter;
+            card.style.boxShadow = shadow;
+          } else {
+            card.style.filter = 'none';
+          }
         });
       };
 
@@ -1300,7 +1304,9 @@
         if (e.target.closest('a')) return;
         startX = e.clientX;
         isPointerDown = true;
-        try { coverflowStage.setPointerCapture(e.pointerId); } catch (_) {}
+        if (e.pointerType !== 'touch') {
+          try { coverflowStage.setPointerCapture(e.pointerId); } catch (_) {}
+        }
       });
 
       coverflowStage.addEventListener('pointerup', (e) => {
