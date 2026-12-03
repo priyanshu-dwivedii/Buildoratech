@@ -4359,7 +4359,11 @@ main.page-content-wrapper .cover-char,
 /* Mobile GPU Compositing Optimizations */
 @media (max-width: 768px), (pointer: coarse) {
   .hero-door-portal,
-  .hero-door-leaf {
+  .hero-door-leaf,
+  [data-shift-face],
+  .personal-films-gallery,
+  .coverflow-card,
+  .client-trust-module-scss-module__Quy3sa__creator {
     will-change: transform !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;

@@ -490,7 +490,7 @@
           trigger: aboutSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? true : 0.8,
+          scrub: isCompactPerf ? 0.35 : 0.8,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
@@ -1041,7 +1041,7 @@
           trigger: workSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? true : 0.65,
+          scrub: isCompactPerf ? 0.35 : 0.65,
           onUpdate: (self) => {
             const rawT = self.progress * totalReels * 2;
             const reelIdx = Math.min(Math.floor(rawT / 2), totalReels - 1);
@@ -1363,7 +1363,7 @@
         trigger: shortsRunway,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isCompactPerf ? true : 0.65,
+        scrub: isCompactPerf ? 0.35 : 0.65,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
@@ -1500,7 +1500,7 @@
         trigger: scrollContainer,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isCompactPerf ? true : 0.65,
+        scrub: isCompactPerf ? 0.35 : 0.65,
         invalidateOnRefresh: true,
         onEnter: () => setDockState('DEMO PROJECTS', true),
         onEnterBack: () => setDockState('DEMO PROJECTS', true),
@@ -1604,7 +1604,7 @@
         trigger: clientsSection,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isCompactPerf ? true : 0.75,
+        scrub: isCompactPerf ? 0.35 : 0.75,
         invalidateOnRefresh: true,
         onEnter: () => {
           clientsSection.dataset.entry = 'active';
