@@ -1584,8 +1584,14 @@
 
     if (!trustStage || !trustWord || creators.length === 0) return;
 
-    // Set initial phase states
-    gsap.set(creators, { autoAlpha: 0, '--creator-reveal': 0 });
+    // Set initial phase states (animate direct GPU opacity/transform instead of CSS custom property)
+    gsap.set(creators, { autoAlpha: 0 });
+    creators.forEach((creator) => {
+      const pImg = creator.querySelector('[data-creator-portrait] img');
+      const pId = creator.querySelector('[data-creator-identity]');
+      if (pImg) gsap.set(pImg, { opacity: 0 });
+      if (pId) gsap.set(pId, { opacity: 0, y: 6 });
+    });
     gsap.set(trustWord, { autoAlpha: 1, scale: 1 });
     gsap.set(trustContext, { autoAlpha: 1 });
     gsap.set(secondaryRails, { autoAlpha: 0 });
@@ -1640,8 +1646,11 @@
     // 2. Sequential creator reveal (0.76 + 0.48 * index in subTl)
     creators.forEach((creator, index) => {
       const startTime = 0.76 + 0.48 * index;
-      subTl.set(creator, { autoAlpha: 1 }, startTime)
-        .to(creator, { '--creator-reveal': 1, duration: 0.78, ease: 'none' }, startTime);
+      const pImg = creator.querySelector('[data-creator-portrait] img');
+      const pId = creator.querySelector('[data-creator-identity]');
+      subTl.set(creator, { autoAlpha: 1 }, startTime);
+      if (pImg) subTl.to(pImg, { opacity: 1, duration: 0.78, ease: 'none' }, startTime);
+      if (pId) subTl.to(pId, { opacity: 1, y: 0, duration: 0.48, ease: 'none' }, startTime);
     });
 
     // 3. Transition to Watermark & Outward Drift (3.24s)
