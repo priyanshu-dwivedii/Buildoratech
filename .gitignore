@@ -11,9 +11,11 @@
 !api/
 !api/send-enquiry.js
 
-# Hero frame sequence (242 WebP frames)
+# Hero frame sequence (242 WebP frames + lightweight mobile frames)
 !frames/
 !frames/*.webp
+!frames-mobile/
+!frames-mobile/*.webp
 
 # Used assets only
 !assets/

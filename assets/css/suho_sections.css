@@ -4355,3 +4355,22 @@ main.page-content-wrapper .cover-char,
   display: block !important;
   filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.18)) !important;
 }
+
+/* Mobile GPU Compositing Optimizations */
+@media (max-width: 768px), (pointer: coarse) {
+  .hero-door-portal,
+  .hero-door-leaf {
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+
+  .suho-floating-dock-container,
+  #pill,
+  .service-card,
+  .coverflow-card,
+  .about-team-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

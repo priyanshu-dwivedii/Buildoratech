@@ -15,6 +15,8 @@
 (function () {
   'use strict';
 
+  const isCompactPerf = window.matchMedia('(max-width: 991px), (pointer: coarse)').matches;
+
   // Wait for document to be ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -85,7 +87,17 @@
   }
 
   function initLenisScroll() {
-    if (typeof Lenis !== 'undefined') {
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (document.body) document.body.style.scrollBehavior = 'auto';
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
+    }
+
+    // On touch devices, native hardware-accelerated scroll is much smoother than Lenis RAF hijacking
+    if (!isTouchDevice && typeof Lenis !== 'undefined') {
       lenisInstance = new Lenis({
         lerp: 0.09,
         smoothWheel: true,
@@ -96,13 +108,7 @@
       });
       window.lenis = lenisInstance;
 
-      // Force HTML and body to auto scroll-behavior
-      document.documentElement.style.scrollBehavior = 'auto';
-      if (document.body) document.body.style.scrollBehavior = 'auto';
-
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
-        ScrollTrigger.config({ ignoreMobileResize: true });
         lenisInstance.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => {
           lenisInstance.raf(time * 1000);
@@ -415,8 +421,6 @@
       gsap.set(heroPortal, { autoAlpha: 0 });
     }
 
-    const isCompactPerf = window.matchMedia('(max-width: 991px), (pointer: coarse)').matches;
-
     if (faceEnter) {
       gsap.set(faceEnter, {
         transformOrigin: '50% 50%',
@@ -486,7 +490,7 @@
           trigger: aboutSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? 0.18 : 0.8,
+          scrub: isCompactPerf ? true : 0.8,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
@@ -1037,7 +1041,7 @@
           trigger: workSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 1.0,
+          scrub: isCompactPerf ? true : 0.65,
           onUpdate: (self) => {
             const rawT = self.progress * totalReels * 2;
             const reelIdx = Math.min(Math.floor(rawT / 2), totalReels - 1);
@@ -1359,7 +1363,7 @@
         trigger: shortsRunway,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1.0,
+        scrub: isCompactPerf ? true : 0.65,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
@@ -1496,7 +1500,7 @@
         trigger: scrollContainer,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1.0,
+        scrub: isCompactPerf ? true : 0.65,
         invalidateOnRefresh: true,
         onEnter: () => setDockState('DEMO PROJECTS', true),
         onEnterBack: () => setDockState('DEMO PROJECTS', true),
@@ -1600,7 +1604,7 @@
         trigger: clientsSection,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isCompact ? 0.95 : 1.1,
+        scrub: isCompactPerf ? true : 0.75,
         invalidateOnRefresh: true,
         onEnter: () => {
           clientsSection.dataset.entry = 'active';
@@ -1645,17 +1649,14 @@
 
     // 3. Transition to Watermark & Outward Drift (3.24s)
     const dustProgress = { value: 0 };
-    subTl.to(
-      creatorVisuals,
-      {
-        autoAlpha: 0.12,
-        filter: 'blur(8px)',
-        duration: 0.92,
-        ease: 'power2.inOut',
-        stagger: { amount: 0.18, from: 'center' }
-      },
-      3.24
-    )
+    const creatorFadeProps = {
+      autoAlpha: 0.12,
+      duration: 0.92,
+      ease: 'power2.inOut',
+      stagger: { amount: 0.18, from: 'center' }
+    };
+    if (!isCompactPerf) creatorFadeProps.filter = 'blur(8px)';
+    subTl.to(creatorVisuals, creatorFadeProps, 3.24)
       .to(
         creators,
         {
@@ -1814,7 +1815,8 @@
       });
     }
 
-    let running = true;
+    let running = false;
+    let rafId = null;
     function render() {
       if (!running) return;
       ctx.clearRect(0, 0, width, height);
@@ -1834,10 +1836,25 @@
         ctx.fill();
       }
 
-      requestAnimationFrame(render);
+      rafId = requestAnimationFrame(render);
     }
 
-    render();
+    if (typeof IntersectionObserver !== 'undefined') {
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries.some(e => e.isIntersecting);
+        if (visible && !running) {
+          running = true;
+          render();
+        } else if (!visible && running) {
+          running = false;
+          if (rafId) cancelAnimationFrame(rafId);
+        }
+      }, { rootMargin: '150px' });
+      obs.observe(canvas);
+    } else {
+      running = true;
+      render();
+    }
 
     window.addEventListener('resize', () => {
       width = canvas.width = canvas.offsetWidth || window.innerWidth;

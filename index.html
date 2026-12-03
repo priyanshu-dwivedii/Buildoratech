@@ -1740,12 +1740,11 @@
   <script>
 
     (() => {
-      /* ---------- EDIT THESE ---------- */
-      const FRAMES = './frames/', COUNT = 242, EXT = '.webp', DOOR_FRAME = 222;
-      const WORDS = [['Custom Websites', 0], ['AI Agents', 80], ['AI Automation', 160]]; // [text, frame it appears at]
-
       const isMobilePerf = matchMedia('(max-width: 768px), (pointer: coarse)').matches;
       const isFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      /* ---------- EDIT THESE ---------- */
+      const FRAMES = isMobilePerf ? './frames-mobile/' : './frames/', COUNT = 242, EXT = '.webp', DOOR_FRAME = 222;
+      const WORDS = [['Custom Websites', 0], ['AI Agents', 80], ['AI Automation', 160]]; // [text, frame it appears at]
       const root = document.getElementById('bh'), $ = s => root.querySelector(s);
       const hero = $('.hero'), cv = $('canvas'), ctx = cv.getContext('2d', { alpha: false });
       const wordEl = $('.word'), copy = $('.copy'), cue = $('.cue'), keep = $('.keep'), credit = $('.credit'),
@@ -1791,16 +1790,28 @@
       function load(i) {
         return new Promise(res => {
           const im = new Image(); im.decoding = 'async';
-          im.onload = im.onerror = () => {
+          im.onload = () => {
+            const finish = () => {
+              imgs[i] = im;
+              bar.style.width = (++loaded / COUNT * 100) + '%';
+              if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
+                updateDoorCanvases();
+              }
+              if (loaded === COUNT) {
+                setTimeout(() => bar.style.opacity = 0, 400);
+                updateDoorCanvases();
+              }
+              res();
+            };
+            if (typeof im.decode === 'function') {
+              im.decode().then(finish, finish);
+            } else {
+              finish();
+            }
+          };
+          im.onerror = () => {
             imgs[i] = im;
             bar.style.width = (++loaded / COUNT * 100) + '%';
-            if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
-              updateDoorCanvases();
-            }
-            if (loaded === COUNT) {
-              setTimeout(() => bar.style.opacity = 0, 400);
-              updateDoorCanvases();
-            }
             res();
           };
           im.src = FRAMES + String(i).padStart(3, '0') + EXT;
