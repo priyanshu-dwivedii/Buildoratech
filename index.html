@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; window.scrollTo(0, 0); }</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf9">
+  <title>Buildora Tech — Imagine. Build. Evolve.</title>
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/img/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/css/hero_reference.css">
+  <link rel="stylesheet" href="./assets/css/minimal_carousel.css">
+
+  <!-- Google Fonts: Playfair Display + IBM Plex Mono + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./assets/css/services_section.css">
+  <link rel="stylesheet" href="./assets/css/playfair_typography.css">
+  <link rel="stylesheet" href="./assets/css/suho_chunk_0.css">
+  <link rel="stylesheet" href="./assets/css/suho_chunk_1.css">
+  <link rel="stylesheet" href="./assets/css/suho_chunk_2.css">
+  <link rel="stylesheet" href="./assets/css/suho_sections.css?v=4.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Everything is scoped to #bh so it can be pasted into an existing page. */
+    html {
+      scroll-behavior: auto
+    }
+
+    body {
+      margin: 0;
+      background: #000
+    }
+
+    #bh,
+    #bh * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    #bh {
+      --dim: rgba(236, 235, 234, .6);
+      font-family: 'Figtree', system-ui, sans-serif;
+      color: #ecebea;
+      background: #000;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: auto;
+      will-change: opacity, visibility
+    }
+
+    #bh .hero {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden
+    }
+
+    #bh .stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    #bh canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    #bh .copy {
+      position: absolute;
+      left: 3.2vw;
+      top: 50%;
+      transform: translateY(-48%);
+      will-change: opacity, filter;
+      z-index: 10;
+      max-width: min(640px, 52vw);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start
+    }
+
+    #bh .hero-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      font-size: clamp(11px, .88vw, 14px);
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(236, 235, 234, .75);
+      margin-bottom: .85vw
+    }
+
+    #bh .hero-brand-name {
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: .16em
+    }
+
+    #bh .hero-brand-dot {
+      color: #e0182f;
+      font-weight: 900
+    }
+
+    #bh .hero-brand-tagline {
+      color: rgba(236, 235, 234, .65);
+      font-weight: 500;
+      letter-spacing: .12em
+    }
+
+    #bh .hero-ref-headline-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      width: max-content;
+      margin: 0 0 .7vw 0
+    }
+
+    #bh .hero-headline-mask {
+      overflow: visible;
+      display: block;
+      line-height: 0.92
+    }
+
+    #bh .hero-ref-headline {
+      font-family: 'Media Sans Semicondensed', 'Media sans extended', Impact, sans-serif !important;
+      font-weight: 700 !important;
+      line-height: 0.92 !important;
+      letter-spacing: -0.015em !important;
+      white-space: nowrap !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0.04em 4px !important;
+      user-select: none !important;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+      transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), -webkit-text-stroke 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important
+    }
+
+    #bh .hero-ref-headline-1 {
+      font-size: clamp(44px, 5.4vw, 96px) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      -webkit-text-stroke: 0px transparent !important;
+      opacity: 1 !important
+    }
+
+    #bh .hero-ref-headline-2 {
+      font-size: clamp(44px, 5.4vw, 96px) !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95) !important;
+      margin-top: -0.06em !important;
+      opacity: 1 !important
+    }
+
+    #bh .hero-ref-headline-wrap.hover-line-2 .hero-ref-headline-1 {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95) !important
+    }
+
+    #bh .hero-ref-headline-wrap.hover-line-2 .hero-ref-headline-2 {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      -webkit-text-stroke: 0px transparent !important
+    }
+
+    #bh .hero-ref-headline-wrap.hover-line-1 .hero-ref-headline-1 {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      -webkit-text-stroke: 0px transparent !important
+    }
+
+    #bh .hero-ref-headline-wrap.hover-line-1 .hero-ref-headline-2 {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95) !important
+    }
+
+    #bh .hero-focus-line {
+      margin-top: .3vw;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .5rem;
+      font-size: clamp(11px, .88vw, 15px);
+      color: rgba(236, 235, 234, .7)
+    }
+
+    #bh .hero-focus-lead {
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(236, 235, 234, .6)
+    }
+
+    #bh .word {
+      display: inline-block;
+      font-size: clamp(18px, 1.6vw, 32px);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      color: #fff;
+      min-height: 1.25em
+    }
+
+    #bh .word i {
+      font-style: normal;
+      opacity: .4;
+      color: #e0182f
+    }
+
+    #bh .hero-brand-paragraph {
+      margin-top: .8vw;
+      font-size: clamp(12px, .88vw, 15px);
+      line-height: 1.55;
+      font-weight: 400;
+      color: rgba(236, 235, 234, .82);
+      max-width: 480px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7)
+    }
+
+    #bh .hero-action-buttons {
+      margin-top: 1.3vw;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem
+    }
+
+    #bh .hero-btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0a0a0a;
+      font-size: clamp(11px, .82vw, 13.5px);
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .35)
+    }
+
+    #bh .hero-btn-pill:hover {
+      transform: translateY(-2px);
+      background: #f2f2f2;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .45)
+    }
+
+    #bh .hero-btn-pill .hero-arrow {
+      font-size: 1.1em;
+      transition: transform .2s ease
+    }
+
+    #bh .hero-btn-pill:hover .hero-arrow {
+      transform: translate(2px, -2px)
+    }
+
+    #bh .hero-link-underline {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: 8px 4px;
+      color: #ecebea;
+      font-size: clamp(11px, .82vw, 13.5px);
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, .35);
+      transition: border-color .2s ease, color .2s ease
+    }
+
+    #bh .hero-link-underline:hover {
+      color: #fff;
+      border-bottom-color: #fff
+    }
+
+    #bh .hero-link-underline .hero-arrow {
+      font-size: 1.1em;
+      transition: transform .2s ease
+    }
+
+    #bh .hero-link-underline:hover .hero-arrow {
+      transform: translate(2px, -2px)
+    }
+
+    .hero-cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+      opacity: 0
+    }
+
+    .hero-cursor-follower.is-active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1
+    }
+
+    .hero-cursor-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0b0b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.25)
+    }
+
+    .hero-cursor-badge svg {
+      width: 20px;
+      height: 20px
+    }
+
+    @media (hover:none),
+    (pointer:coarse) {
+      .hero-cursor-follower {
+        display: none !important
+      }
+    }
+
+    @media (max-width:760px) {
+      #bh .copy {
+        max-width: 88vw;
+        left: 5vw;
+        transform: translateY(-40%)
+      }
+
+      #bh .hero-ref-headline-1,
+      #bh .hero-ref-headline-2 {
+        font-size: clamp(34px, 9vw, 56px) !important
+      }
+
+      #bh .hero-action-buttons {
+        flex-direction: row;
+        gap: .8rem
+      }
+    }
+
+    #bh .cue {
+      margin-top: 1.5vw;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: clamp(8px, .6vw, 11px);
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: opacity .45s
+    }
+
+    #bh .cue svg {
+      width: 12px;
+      height: 22px;
+      animation: bhb 1.8s ease-in-out infinite
+    }
+
+    @keyframes bhb {
+      50% {
+        transform: translateY(4px)
+      }
+    }
+
+    #bh .keep {
+      position: absolute;
+      left: 50%;
+      bottom: 3.4vh;
+      transform: translateX(-50%);
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0;
+      transition: opacity .6s;
+      display: flex;
+      gap: .6rem;
+      align-items: center
+    }
+
+    #bh .keep.on {
+      opacity: 1
+    }
+
+    #bh .credit {
+      position: absolute;
+      right: clamp(1.2rem, 2.5vw, 3rem);
+      bottom: clamp(1.5rem, 3.5vh, 2.8rem);
+      top: auto;
+      transform: none;
+      writing-mode: horizontal-tb;
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: .65rem;
+      will-change: opacity;
+      user-select: none;
+      z-index: 10
+    }
+
+    #bh .credit-line {
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+      opacity: .4;
+      flex-shrink: 0
+    }
+
+    .pill,
+    #pill {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important
+    }
+
+    .pill:hover,
+    #pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+      border-color: rgba(255, 255, 255, .24)
+    }
+
+    .pill.hide,
+    #pill.hide {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none
+    }
+
+    .pill.light,
+    #pill.light {
+      background: rgba(242, 241, 246, .88);
+      color: #14121a;
+      border-color: rgba(0, 0, 0, .08);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .08)
+    }
+
+    .pill.light:hover,
+    #pill.light:hover {
+      border-color: rgba(0, 0, 0, .15);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, .12)
+    }
+
+    .pill .logo,
+    #pill .logo {
+      width: 18px;
+      height: 14px;
+      flex-shrink: 0
+    }
+
+    .pill #pillLabel,
+    #pill #pillLabel {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 2px
+    }
+
+    .pill .burger,
+    #pill .burger {
+      width: 15px;
+      display: grid;
+      gap: 4px;
+      flex-shrink: 0
+    }
+
+    .pill .burger b,
+    #pill .burger b {
+      display: block;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px
+    }
+
+    @media (max-width: 640px) {
+
+      .pill,
+      #pill {
+        top: 1rem;
+        right: 1rem;
+        height: 35px;
+        min-width: 110px;
+        max-width: 185px;
+        padding: 0 10px;
+        gap: 7px;
+        font-size: .58rem
+      }
+
+      .pill .logo,
+      #pill .logo {
+        width: 15px;
+        height: 12px
+      }
+
+      .pill .burger,
+      #pill .burger {
+        width: 13px;
+        gap: 3.5px
+      }
+    }
+
+    #bh .load {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #e0182f;
+      transition: width .2s;
+      z-index: 5
+    }
+
+    /* 3D Cathedral Door Opening & Zoom-In Portal */
+    .hero-door-portal {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      overflow: hidden;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hero-door-portal.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .door-portal-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(224, 24, 47, 0.45) 0%, rgba(10, 0, 0, 0.6) 65%, transparent 100%);
+      transform-style: preserve-3d;
+    }
+
+    .door-portal-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      background: radial-gradient(ellipse at center, rgba(255, 60, 60, 0.95) 0%, rgba(225, 29, 72, 0.5) 45%, transparent 75%);
+      mix-blend-mode: screen;
+      z-index: 8;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .door-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 20;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .door-leaf-left {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .door-leaf-right {
+      left: 50%;
+      transform-origin: right center;
+    }
+
+    .door-leaf-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .door-leaf-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .door-leaf-left .door-leaf-edge {
+      right: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(224, 24, 47, 0.5) 60%, rgba(255, 140, 140, 0.9) 100%);
+      box-shadow: 3px 0 14px rgba(224, 24, 47, 0.7);
+    }
+
+    .door-leaf-right .door-leaf-edge {
+      left: 0;
+      background: linear-gradient(-90deg, transparent 0%, rgba(224, 24, 47, 0.5) 60%, rgba(255, 140, 140, 0.9) 100%);
+      box-shadow: -3px 0 14px rgba(224, 24, 47, 0.7);
+    }
+
+    .door-leaf-dark-shadow {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      pointer-events: none;
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/css/buildora_enquiry.css?v=4.0">
+  <link rel="stylesheet" href="./assets/css/questionnaire_redesign.css?v=1.0">
+</head>
+
+<body>
+  <!-- Cold-boot Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="panel__wrapper">
+      <img src="./assets/img/Logo_Buildora_Emblem_NoBG.png" alt="Buildora Tech logo" class="preloader__img">
+      <div class="panel-left"></div>
+      <div class="panel-right"></div>
+    </div>
+  </div>
+
+  <!-- Page-to-Page Diagonal Curtain Transition -->
+  <div class="black-curtain_transition" aria-hidden="true">
+    <div class="panel__wrapper">
+      <div class="colorpanel-left"></div>
+      <div class="colorpanel-right"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor with Rotated Arrow -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__circle">
+      <img src="./assets/img/Arrow.webp" alt="" class="cursor__img">
+    </div>
+  </div>
+
+
+
+  <!-- Preserved Existing Sections Below About Block -->
+  <main class="page-content-wrapper" id="content-wrapper" data-theme="suho">
+    <div id="about" class="universe-shift-module-scss-module__QD6A3G__runway" data-universe-shift="panel"
+      data-shift-gesture="panel" data-nav-section="about" data-shift-enter="true" data-threshold-state="idle">
+      <div class="universe-shift-module-scss-module__QD6A3G__viewport">
+
+        <!-- 1. Pinned Cathedral Hero Walk Stage -->
+        <div id="bh">
+          <section class="hero">
+            <div class="stage">
+              <canvas></canvas>
+              <div class="copy">
+                <!-- Brand Identity & Tagline -->
+                <div class="hero-brand-badge">
+                  <span class="hero-brand-name">Buildora Tech</span>
+                  <span class="hero-brand-dot">&bull;</span>
+                  <span class="hero-brand-tagline">Imagine. Build. Evolve.</span>
+                </div>
+
+                <!-- Interactive Headline with Solid/Outline Hover -->
+                <div class="hero-ref-headline-wrap" id="heroHeadlineWrap">
+                  <div class="hero-headline-mask">
+                    <h1 class="hero-ref-headline hero-ref-headline-1">Web &amp; AI</h1>
+                  </div>
+                  <div class="hero-headline-mask">
+                    <div class="hero-ref-headline hero-ref-headline-2">Engineering</div>
+                  </div>
+                </div>
+
+                <!-- Rotating Services / Focus Line -->
+                <div class="hero-focus-line">
+                  <span class="hero-focus-lead">Crafting experiences through</span>
+                  <span class="word" aria-live="polite">Custom Websites</span>
+                </div>
+
+                <!-- CTA Action Buttons -->
+                <div class="hero-action-buttons">
+                  <a href="javascript:void(0)" role="button" class="hero-btn-pill open-form-cta"
+                    data-open-form="true">Start a Project <span class="hero-arrow">&nearr;</span></a>
+                  <a href="#shorts" class="hero-link-underline">Explore Work <span class="hero-arrow">&nearr;</span></a>
+                </div>
+
+                <!-- Scroll Explore Cue -->
+                <div class="cue"><svg viewBox="0 0 12 22" fill="none" stroke="currentColor">
+                    <path d="M6 1v19M1 15l5 5 5-5" />
+                  </svg>Scroll to explore</div>
+              </div>
+              <!-- Left/Right Cursor Follower & Scroll Cues -->
+              <div class="hero-cursor-follower" id="heroCursorFollower" aria-hidden="true">
+                <div class="hero-cursor-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </div>
+              </div>
+              <div class="credit">
+                <span>ESTD. SINCE 2025 &middot; BASED IN INDIA</span>
+                <span class="credit-line" aria-hidden="true"></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                </svg>
+              </div>
+              <div class="keep"><span>Keep scrolling</span><svg width="8" height="12" viewBox="0 0 8 12" fill="none"
+                  stroke="currentColor">
+                  <path d="M4 0v11M1 8l3 3 3-3" />
+                </svg></div>
+              <div class="load"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 3D Cathedral Door Opening & Zoom-In Portal Overlay -->
+        <div class="hero-door-portal is-active" id="heroDoorPortal" aria-hidden="true">
+          <div class="door-portal-inner" id="doorPortalInner">
+            <div class="door-portal-beam" id="doorPortalBeam"></div>
+          </div>
+
+          <!-- Left Door Leaf -->
+          <div class="door-leaf door-leaf-left" id="doorLeafLeft">
+            <canvas class="door-leaf-canvas" id="doorCanvasLeft"></canvas>
+            <div class="door-leaf-edge left-edge"></div>
+            <div class="door-leaf-dark-shadow" id="doorShadowLeft"></div>
+          </div>
+
+          <!-- Right Door Leaf -->
+          <div class="door-leaf door-leaf-right" id="doorLeafRight">
+            <canvas class="door-leaf-canvas" id="doorCanvasRight"></canvas>
+            <div class="door-leaf-edge right-edge"></div>
+            <div class="door-leaf-dark-shadow" id="doorShadowRight"></div>
+          </div>
+        </div>
+
+        <div class="universe-shift-module-scss-module__QD6A3G__void" data-shift-void="true" data-effect-state="waiting"
+          aria-hidden="true"
+          style="translate: none; rotate: none; scale: none; transform: scale(1.22, 1.22); opacity: 0.25; visibility: inherit;">
+          <canvas class="universe-shift-module-scss-module__QD6A3G__voidCanvas"></canvas>
+        </div>
+        <div class="universe-shift-module-scss-module__QD6A3G__face" data-shift-face="enter"
+          style="translate: none; rotate: none; scale: none; transform-origin: 50% 50%; transform: perspective(1400px); border-radius: 0px; box-shadow: rgba(2, 2, 6, 0) 0rem 0rem 0rem;">
+          <div class="universe-shift-module-scss-module__QD6A3G__gateShape" data-gate-shape="true">
+            <div class="universe-shift-module-scss-module__QD6A3G__gateInner" data-gate-inner="true">
+              <section class="reference-about-section" id="reference-about-container" aria-label="About Buildora">
+
+                <!-- 1. TOP CINEMATIC BANNER -->
+                <div class="about-hero-card">
+                  <div class="about-hero-bg" aria-hidden="true"></div>
+                  <div class="about-hero-topbar">
+                    <span class="about-hero-logo">BUILDORA</span>
+                    <button type="button" class="about-hero-menu-btn" id="about-nav-menu-toggle"
+                      aria-label="Toggle navigation">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round">
+                        <line x1="3" y1="8" x2="21" y2="8"></line>
+                        <line x1="3" y1="16" x2="21" y2="16"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="about-hero-content">
+                    <h1 class="about-hero-title">About Us</h1>
+                  </div>
+                </div>
+
+                <!-- 2. MAIN WHITE / OFF-WHITE BODY -->
+                <div class="about-body-wrap">
+
+                  <!-- BLOCK 1: PRINCIPLES -->
+                  <div class="about-block about-principles-block">
+                    <h2 class="about-headline">
+                      <strong class="text-strong">Buildora is built on a simple idea:</strong>
+                      <span class="text-muted">planning should feel clear,</span>
+                      <strong class="text-strong">not overwhelming. We focus on how real days unfold.</strong>
+                    </h2>
+
+                    <div class="about-principles-grid">
+                      <!-- Item 1: Precision Engineering -->
+                      <div class="about-principle-card">
+                        <h3 class="about-card-title">Precision Engineering</h3>
+                        <p class="about-card-desc">Resilient, high-performance architectures built for speed,
+                          reliability, and scale.</p>
+                      </div>
+
+                      <!-- Item 2: Intentional Craft -->
+                      <div class="about-principle-card">
+                        <h3 class="about-card-title">Intentional Craft</h3>
+                        <p class="about-card-desc">Every interaction, transition, and typographic detail is designed
+                          with clear purpose.</p>
+                      </div>
+
+                      <!-- Item 3: End-to-End Ownership -->
+                      <div class="about-principle-card">
+                        <h3 class="about-card-title">End-to-End Delivery</h3>
+                        <p class="about-card-desc">From system architecture to production launch, we ship complete
+                          digital products.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BLOCK 2: OUR TEAM -->
+                  <div class="about-block about-team-block">
+                    <div class="about-pill-badge">OUR TEAM</div>
+
+                    <h2 class="about-headline about-team-headline">
+                      <strong class="text-strong">People building clarity into your everyday decisions</strong>
+                    </h2>
+
+                    <div class="about-team-grid">
+                      <!-- Member 1 -->
+                      <div class="about-team-card">
+                        <div class="about-team-media">
+                          <img src="./assets/img/priyanshu_dwivedi_founder.webp" alt="Priyanshu Dwivedi" loading="lazy"
+                            class="about-team-img">
+                        </div>
+                        <div class="about-team-caption">
+                          <div class="about-team-name">Priyanshu Dwivedi</div>
+                          <div class="about-team-role">Founder</div>
+                        </div>
+                      </div>
+
+                      <!-- Member 2 -->
+                      <div class="about-team-card">
+                        <div class="about-team-media">
+                          <img src="./assets/img/lakshya_parmar.webp" alt="Lakshya Parmar"
+                            loading="lazy" class="about-team-img">
+                        </div>
+                        <div class="about-team-caption">
+                          <div class="about-team-name">Lakshya Parmar</div>
+                          <div class="about-team-role">Front End Developer</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div class="universe-shift-module-scss-module__QD6A3G__face" data-shift-face="from"
+          style="translate: none; rotate: none; scale: none; transform-origin: 50% 50%; transform: perspective(1400px) rotate(-7deg) rotateY(-90deg) scale(0.46, 0.46); box-shadow: rgba(2, 2, 6, 0.62) 0rem 3.5rem 7rem; border-radius: 26px;">
+          <div class="universe-shift-module-scss-module__QD6A3G__gateShape" data-gate-shape="true">
+            <div class="universe-shift-module-scss-module__QD6A3G__gateInner" data-gate-inner="true">
+              <section class="statement-outro-module-scss-module__cYPWIG__outro" aria-label="On the clock."
+                data-outro-tone="light" data-scene="on-the-clock">
+                <div class="statement-outro-module-scss-module__cYPWIG__outroLayout" data-outro-content="base">
+                  <h2 class="statement-outro-module-scss-module__cYPWIG__outroTitle">On the clock.</h2>
+                  <p class="statement-outro-module-scss-module__cYPWIG__outroHandoff" data-outro-handoff="true">Here’s a
+                    look at our work, from bespoke websites to digital experiences.</p>
+                </div>
+              </section>
+              <div class="professional-threshold-module-scss-module__j1S6cG__whiteField" data-threshold-white="true">
+                <section class="statement-outro-module-scss-module__cYPWIG__outro" aria-hidden="true"
+                  data-outro-tone="dark">
+                  <div class="statement-outro-module-scss-module__cYPWIG__outroLayout" data-outro-content="duplicate"
+                    data-threshold-copy="true">
+                    <h2 class="statement-outro-module-scss-module__cYPWIG__outroTitle">On the clock.</h2>
+                    <p class="statement-outro-module-scss-module__cYPWIG__outroHandoff" data-outro-handoff="true">Here’s
+                      a look at our work, from bespoke websites to digital experiences.</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 5_shorts.html & 6_personal-edits.html (3D Universe Shift Flip Runway) -->
+    <section id="shorts"
+      class="universe-shift-module-scss-module__QD6A3G__runway light-table-module-scss-module__qu5a9G__table"
+      data-universe-shift="card" data-shift-gesture="card" data-nav-section="shorts">
+      <!-- Anchor for Personal Edits scroll targeting -->
+      <div id="personal-edits"
+        style="position: absolute; top: 55%; left: 0; width: 1px; height: 1px; pointer-events: none;"
+        aria-hidden="true"></div>
+      <div class="universe-shift-module-scss-module__QD6A3G__viewport">
+        <div class="universe-shift-module-scss-module__QD6A3G__void" data-shift-void="true" aria-hidden="true"></div>
+
+        <!-- FRONT FACE: UNIFIED CLIENT PROJECTS & SELECTED WORKS (LIGHT TABLE) -->
+        <div class="universe-shift-module-scss-module__QD6A3G__face" data-shift-face="shorts" id="shorts-face">
+          <div class="light-table-module-scss-module__qu5a9G__stage" data-stage-surface="true">
+            <div class="light-table-module-scss-module__qu5a9G__inner unified-works-inner client-coverflow-container">
+
+              <!-- Ambient Dynamic Halo Glow Behind Active Card -->
+              <div class="client-coverflow-ambient-glow" id="client-coverflow-glow" aria-hidden="true"></div>
+
+              <!-- TOP: Heading, Subtitle & Arrow Controls -->
+              <div class="unified-works-featured">
+                <header class="light-table-module-scss-module__qu5a9G__head unified-works-head"
+                  data-short-heading="true">
+                  <div class="client-projects-header-row">
+                    <div class="client-projects-titles">
+                      <h2 class="light-table-module-scss-module__qu5a9G__title">Client Projects</h2>
+                      <p class="client-projects-subtitle">A selection of bespoke software, architectures, and
+                        experiences we've engineered for startups and brands.</p>
+                    </div>
+                  </div>
+                </header>
+              </div>
+
+              <!-- 3D COVERFLOW CAROUSEL STAGE -->
+              <div class="client-coverflow-stage" id="client-coverflow-stage" role="region"
+                aria-label="3D Client Projects Carousel">
+                <div class="client-coverflow-track" id="client-coverflow-track">
+
+                  <!-- Card 1: Downfall -->
+                  <div class="client-coverflow-card" data-index="0" data-glow="rgba(225, 45, 45, 0.45)">
+                    <div class="coverflow-card-inner" style="background: #000000;">
+                      <img src="./assets/img/downfall-logo.jpg" alt="Downfall Logo" class="coverflow-card-media"
+                        loading="lazy"
+                        style="object-fit: contain !important; padding: 56px 20px 110px; background: #000000;">
+                      <div class="coverflow-card-scrim">
+                        <div class="coverflow-card-header">
+                          <span class="coverflow-category-pill">E-Commerce</span>
+                        </div>
+                        <div class="coverflow-card-footer">
+                          <h3 class="coverflow-project-title">Downfall</h3>
+                          <p class="coverflow-project-meta">Streetwear E-Commerce Storefront · Next.js</p>
+                          <a href="https://downfall.in" target="_blank" rel="noopener noreferrer"
+                            class="coverflow-project-link">
+                            <span>visit project</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.5">
+                              <path d="M7 17L17 7M7 7h10v10" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Okira Sports -->
+                  <div class="client-coverflow-card" data-index="1" data-glow="rgba(59, 130, 246, 0.45)">
+                    <div class="coverflow-card-inner"
+                      style="background: radial-gradient(circle at 50% 40%, #243e61 0%, #15263d 75%, #0c1726 100%);">
+                      <img src="./assets/img/okira-logo.png" alt="Okira Sports Logo" class="coverflow-card-media"
+                        loading="lazy"
+                        style="object-fit: contain !important; width: 82% !important; height: auto !important; top: 41% !important; left: 50% !important; right: auto !important; bottom: auto !important; transform: translate(-50%, -50%) !important; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 94%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 94%);">
+                      <div class="coverflow-card-scrim">
+                        <div class="coverflow-card-header">
+                          <span class="coverflow-category-pill">E-Commerce</span>
+                        </div>
+                        <div class="coverflow-card-footer">
+                          <h3 class="coverflow-project-title">Okira Sports</h3>
+                          <p class="coverflow-project-meta">High-Performance Athletic Gear · React</p>
+                          <a href="https://okirasports.com" target="_blank" rel="noopener noreferrer"
+                            class="coverflow-project-link">
+                            <span>visit project</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="2.5">
+                              <path d="M7 17L17 7M7 7h10v10" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Bottom Navigation Dots -->
+              <div class="client-coverflow-dots" id="client-coverflow-dots" aria-label="Slide dots"></div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE: PERSONAL EDITS / OFF THE CLOCK (DARK) -->
+        <div class="universe-shift-module-scss-module__QD6A3G__face" data-shift-face="personal"
+          id="personal-edits-face">
+          <div class="universe-shift-module-scss-module__QD6A3G__gateShape" data-gate-shape="true">
+            <div class="universe-shift-module-scss-module__QD6A3G__gateInner" data-gate-inner="true">
+              <section class="experimental-universe-module-scss-module__zLkruq__cover" aria-label="Off the Clock"
+                data-scene="work-cover">
+                <div class="experimental-universe-module-scss-module__zLkruq__coverMedia" aria-hidden="true">
+                  <img alt="Buildora Tech Logo" loading="lazy" decoding="async" data-nimg="fill"
+                    class="experimental-universe-module-scss-module__zLkruq__coverImage"
+                    style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+                    sizes="(min-width: 64rem) 42vw, 72vw" src="./assets/img/Logo_Buildora_Full.jpg">
+                  <span class="experimental-universe-module-scss-module__zLkruq__coverChromatic"></span>
+                </div>
+                <h2 class="experimental-universe-module-scss-module__zLkruq__coverTitle">
+                  <span class="translated-text-module-scss-module__xYQL_q__text" data-translation-text="true"
+                    data-translated="false">
+                    <span class="translated-text-module-scss-module__xYQL_q__source" data-translation-source="true"
+                      translate="yes">Off the clock</span>
+                    <span class="translated-text-module-scss-module__xYQL_q__original" aria-hidden="true"
+                      translate="no">
+                      <span class="experimental-universe-module-scss-module__zLkruq__coverLine" aria-hidden="true">
+                        <span class="experimental-universe-module-scss-module__zLkruq__coverLineInner"
+                          data-cover-reveal="true" data-text="Off the clock"
+                          style="translate: none; rotate: none; scale: none;">Off the clock</span>
+                      </span>
+                    </span>
+                  </span>
+                </h2>
+                <div class="experimental-universe-module-scss-module__zLkruq__coverDescriptionGroup">
+                  <p class="experimental-universe-module-scss-module__zLkruq__coverDescription" data-cover-copy="true"
+                    data-cover-reveal="true"
+                    data-text="Internal tools and experiments we built exploring generative AI, shaders, and future interfaces.">
+                    <span class="translated-text-module-scss-module__xYQL_q__text" data-translation-text="true"
+                      data-translated="false">
+                      <span class="translated-text-module-scss-module__xYQL_q__source" data-translation-source="true"
+                        translate="yes">Internal tools and experiments we built exploring generative AI, shaders, and
+                        future interfaces.</span>
+                      <span class="translated-text-module-scss-module__xYQL_q__original" aria-hidden="true"
+                        translate="no">
+                        <span class="experimental-universe-module-scss-module__zLkruq__coverDescriptionText"
+                          data-cover-title="true"
+                          data-text="Internal tools and experiments we built exploring generative AI, shaders, and future interfaces."
+                          aria-hidden="true">Internal tools and experiments we built exploring generative AI, shaders,
+                          and future interfaces.</span>
+                      </span>
+                    </span>
+                  </p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 7_section_7.html (Horizontal Card Gallery - Exact Match with Reference) -->
+    <section class="horizontal-scroll-gallery-section" id="personal-films" aria-label="Our Demo Projects"
+      data-nav-section="personal" data-nav-tone="dark" data-scene="work">
+      <div id="example">
+        <section class="intro-section">
+          <h1 class="impact">our demo projects</h1>
+        </section>
+
+        <div class="scroll-container" id="tokyo-scroll-container">
+          <div class="sticky-wrapper">
+            <div class="gallery" id="tokyo-gallery">
+
+              <!-- 01: Kissa Coffee -->
+              <a href="https://kissacoffeee.netlify.app" target="_blank" rel="noopener noreferrer" class="gallery-item"
+                style="--item-color: #d8894d; --item-image: url('./assets/img/kissa-coffee.jpg');"
+                aria-label="Kissa Coffee">
+                <img src="./assets/img/kissa-coffee.jpg" alt="Kissa Coffee" class="gallery-item-bg" loading="eager" />
+                <div class="item-content">
+                  <span class="item-number">01</span>
+                  <h2>Kissa Coffee</h2>
+                </div>
+              </a>
+
+              <!-- 02: Pehnaava -->
+              <a href="https://pehnaava.netlify.app" target="_blank" rel="noopener noreferrer" class="gallery-item"
+                style="--item-color: #d4af37; background: #f3f2ee;" aria-label="Pehnaava">
+                <div class="gallery-item-bg pehnaava-vector-logo"
+                  style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 42px; background: #f3f2ee; width: 100%; height: 100%;">
+                  <svg viewBox="0 0 120 110" width="92" height="84" fill="none" aria-hidden="true"
+                    style="display: block; margin-bottom: 10px;">
+                    <!-- High-contrast editorial P + sweeping leg monogram -->
+                    <path d="M36 16V94M28 16H62C79 16 89 25 89 39C89 53 79 62 62 62H45" stroke="#111111"
+                      stroke-width="5.2" stroke-linecap="square" stroke-linejoin="round" />
+                    <path d="M28 94H45" stroke="#111111" stroke-width="4.2" stroke-linecap="square" />
+                    <path d="M22 44C32 34 45 41 56 58C66 73 78 86 96 92" stroke="#111111" stroke-width="4.2"
+                      stroke-linecap="round" />
+                  </svg>
+                  <span
+                    style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; letter-spacing: 0.3em; color: #111111; text-transform: uppercase; line-height: 1; padding-left: 0.3em;">PEHNAAVA</span>
+                </div>
+                <div class="item-content">
+                  <span class="item-number">02</span>
+                  <h2>Pehnaava</h2>
+                </div>
+              </a>
+
+              <!-- 03: Haven -->
+              <a href="https://havennn.netlify.app" target="_blank" rel="noopener noreferrer" class="gallery-item"
+                style="--item-color: #34d399; --item-image: url('./assets/img/haven-real-estate.jpg');"
+                aria-label="Haven">
+                <img src="./assets/img/haven-real-estate.jpg" alt="Haven" class="gallery-item-bg" loading="eager" />
+                <div class="item-content">
+                  <span class="item-number">03</span>
+                  <h2>Haven</h2>
+                </div>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="client-trust-module-scss-module__Quy3sa__trust" id="clients" aria-labelledby="client-trust-title"
+      data-nav-section="clients" data-scene="clients" data-stage="pinned" data-entry="waiting"
+      style="--trust-writing-extra-desktop:0.40613384615384623;--trust-writing-extra-compact:0.32248000000000004">
+      <div class="client-trust-module-scss-module__Quy3sa__stage" data-trust-stage="true">
+        <div class="client-trust-module-scss-module__Quy3sa__dustField" aria-hidden="true">
+          <canvas class="client-trust-module-scss-module__Quy3sa__dustCanvas" data-trust-dust="true"></canvas>
+        </div>
+
+        <header class="client-trust-module-scss-module__Quy3sa__statement">
+          <h2 class="client-trust-module-scss-module__Quy3sa__title" id="client-trust-title">
+            <span data-trust-context="true"><span data-trust-write="true">Clients who</span></span>
+            <strong data-trust-word="true"><span data-trust-write="true">trust</span></strong>
+            <span data-trust-context="true"><span data-trust-write="true">our build.</span></span>
+          </h2>
+        </header>
+
+        <ol class="client-trust-module-scss-module__Quy3sa__creators" aria-label="Selected clients">
+          <!-- Client 1: Downfall -->
+          <li class="client-trust-module-scss-module__Quy3sa__creator" data-trust-creator="true" data-side="left"
+            style="--creator-index:0">
+            <figure class="client-trust-module-scss-module__Quy3sa__creatorPortrait" data-creator-portrait="true"
+              data-creator-visual="true">
+              <img alt="Downfall Interactive" loading="lazy" width="160" height="160" decoding="async" data-nimg="1"
+                style="color:transparent" src="./assets/img/downfall-logo.jpg" />
+            </figure>
+            <div class="client-trust-module-scss-module__Quy3sa__creatorIdentity" data-creator-identity="true">
+              <p class="client-trust-module-scss-module__Quy3sa__creatorName" translate="no" data-creator-name="true"
+                data-creator-visual="true">Downfall</p>
+            </div>
+          </li>
+
+          <!-- Client 2: Okira Sports -->
+          <li class="client-trust-module-scss-module__Quy3sa__creator" data-trust-creator="true" data-side="right"
+            style="--creator-index:1">
+            <figure class="client-trust-module-scss-module__Quy3sa__creatorPortrait" data-creator-portrait="true"
+              data-creator-visual="true">
+              <img alt="Okira Sports" loading="lazy" width="160" height="160" decoding="async" data-nimg="1"
+                style="color:transparent" src="./assets/img/okira-logo.png" />
+            </figure>
+            <div class="client-trust-module-scss-module__Quy3sa__creatorIdentity" data-creator-identity="true">
+              <p class="client-trust-module-scss-module__Quy3sa__creatorName" translate="no" data-creator-name="true"
+                data-creator-visual="true">Okira Sports</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- 8_enquiry.html (Buildora Studio Contact & Inquiry Suite - 1:1 Reference Redesign) -->
+    <section class="buildora-contact-suite-section" id="enquiry" aria-label="Contact & Project Enquiry"
+      data-nav-tone="light" data-nav-section="enquiry">
+
+      <div class="contact-suite-container">
+
+        <!-- 1. TOP CINEMATIC CONTACT HERO BANNER -->
+        <div class="contact-hero-banner" role="region" aria-label="Contact Us Header">
+          <div class="contact-banner-art-overlay" aria-hidden="true"></div>
+
+          <!-- Left: Logo Emblem & Headline -->
+          <div class="contact-banner-left">
+            <div class="contact-banner-emblem" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L4 9L12 15L20 9L12 3Z" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M4 15L12 21L20 15" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h1 class="contact-banner-title">Contact Us</h1>
+          </div>
+
+          <!-- Right: Ambient Watermark Typography & Circular Wireframe -->
+          <div class="contact-banner-right" aria-hidden="true">
+            <span class="contact-banner-watermark-text">Contact Us</span>
+            <svg class="contact-banner-watermark-ring" viewBox="0 0 160 160" fill="none">
+              <circle cx="80" cy="80" r="74" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="80" cy="80" r="56" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+              <circle cx="80" cy="80" r="38" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. MAIN 2-COLUMN SECTION -->
+        <div class="contact-main-grid">
+
+          <!-- LEFT COLUMN: Contact Intro & 2x2 Info Grid -->
+          <div class="contact-info-col">
+            <!-- Headline -->
+            <h2 class="contact-main-heading">We are always ready to help you and answer your questions</h2>
+
+            <!-- Subtitle -->
+            <p class="contact-main-intro">
+              Have questions or ready to transform your business with cutting-edge digital experiences and modern
+              websites? Reach out directly.
+            </p>
+
+            <!-- Contact Info Grid -->
+            <div class="contact-details-grid">
+
+              <!-- Item 1: Our Location -->
+              <div class="contact-detail-cell">
+                <span class="contact-detail-label">Our Location</span>
+                <div class="contact-detail-links">
+                  <span class="contact-detail-val">Raipur, Chhattisgarh</span>
+                </div>
+              </div>
+
+              <!-- Item 2: Email -->
+              <div class="contact-detail-cell">
+                <span class="contact-detail-label">Email</span>
+                <div class="contact-detail-links">
+                  <a href="mailto:tech.buildoraa@gmail.com" class="contact-detail-val">tech.buildoraa@gmail.com</a>
+                </div>
+              </div>
+
+              <!-- Item 3: Social Network (STANDALONE LOGOS ONLY - NO ROUNDED BORDER) -->
+              <div class="contact-detail-cell">
+                <span class="contact-detail-label">Social network</span>
+                <div class="contact-social-icons-row" aria-label="Social Profiles">
+                  <!-- WhatsApp -->
+                  <a href="https://wa.me/919893766368" target="_blank" rel="noopener noreferrer"
+                    class="contact-standalone-social-link" aria-label="WhatsApp">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                    </svg>
+                  </a>
+
+                  <!-- Instagram -->
+                  <a href="https://www.instagram.com/buildora.tech_?avpt=NmZiYmh0NnAycjBj" target="_blank"
+                    rel="noopener noreferrer" class="contact-standalone-social-link" aria-label="Instagram">
+                    <svg width="20.5" height="20.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.2" y1="6.8" x2="17.21" y2="6.8" />
+                    </svg>
+                  </a>
+
+                  <!-- GitHub -->
+                  <a href="https://github.com/priyanshu-dwivedii" target="_blank" rel="noopener noreferrer"
+                    class="contact-standalone-social-link" aria-label="GitHub">
+                    <svg width="21" height="21" viewBox="1 1 22 22" fill="currentColor">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Elegant Form Card -->
+          <div class="contact-form-col">
+            <div class="contact-form-card">
+
+              <div class="contact-form-header">
+                <h3 class="contact-form-title">Get In Touch</h3>
+                <p class="contact-form-subtitle">Define your goals and identify areas where AI and bespoke websites can
+                  add value to your business.</p>
+              </div>
+
+              <form class="contact-form-body" id="buildora-page-enquiry-form">
+
+                <div class="contact-field-group">
+                  <label for="enquiry-client-name" class="visually-hidden">Full name</label>
+                  <input type="text" id="enquiry-client-name" name="name" required placeholder="Full name"
+                    class="contact-clean-input" autocomplete="name">
+                </div>
+
+                <div class="contact-field-group">
+                  <label for="enquiry-client-email" class="visually-hidden">Email</label>
+                  <input type="email" id="enquiry-client-email" name="email" required placeholder="Email"
+                    class="contact-clean-input" autocomplete="email">
+                </div>
+
+                <div class="contact-field-group">
+                  <label for="enquiry-client-subject" class="visually-hidden">Subject</label>
+                  <input type="text" id="enquiry-client-subject" name="subject" required placeholder="Subject"
+                    class="contact-clean-input">
+                </div>
+
+                <div class="contact-field-group">
+                  <label for="enquiry-client-desc" class="visually-hidden">Message</label>
+                  <textarea id="enquiry-client-desc" name="message" rows="4" required placeholder="Message"
+                    class="contact-clean-textarea"></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-pill-btn" id="cyber-form-submit">
+                  <span>Send a message</span>
+                  <span class="contact-btn-arrow" aria-hidden="true">→</span>
+                </button>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- 9_footer.html (Buildora Studio Footer Reveal Edition - Clean Modern Edition) -->
+    <footer class="schmidt-footer-section footer-reveal-section" id="contact" aria-label="Footer and Contact"
+      data-nav-tone="dark" data-nav-section="contact">
+
+      <!-- MAIN FOOTER CONTENT BODY -->
+      <div class="footer-reveal-container">
+        <div class="footer-reveal-grid">
+
+          <!-- Column 1: Brand & Identity -->
+          <div class="footer-reveal-brand-col">
+            <div class="footer-reveal-brand-header">
+              <div class="footer-brand-glyph" aria-hidden="true">
+                <img src="./assets/img/Logo_Buildora_Emblem_White.png" alt="Buildora Tech Logo"
+                  class="footer-brand-emblem-img">
+              </div>
+              <span class="footer-brand-title">Buildora Tech</span>
+            </div>
+            <p class="footer-reveal-tagline">Imagine. Build. Evolve.</p>
+            <a href="mailto:tech.buildoraa@gmail.com" class="footer-reveal-email">tech.buildoraa@gmail.com</a>
+            <div class="footer-reveal-status-tag">
+              <span class="status-pulse-dot" aria-hidden="true"></span>
+              <span>Open Worldwide &middot; &lt; 24h Response</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Navigation -->
+          <div class="footer-reveal-col">
+            <h4 class="footer-reveal-col-title">Navigation</h4>
+            <ul class="footer-reveal-link-list">
+              <li><a href="#about" class="footer-reveal-nav-link">About Us</a></li>
+              <li><a href="#shorts" class="footer-reveal-nav-link">Client Projects</a></li>
+              <li><a href="#personal-films" class="footer-reveal-nav-link">Demo Projects</a></li>
+              <li><a href="./privacy.html" class="footer-reveal-nav-link">Privacy Policy</a></li>
+              <li><a href="./terms.html" class="footer-reveal-nav-link">Terms of Service</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Services -->
+          <div class="footer-reveal-col">
+            <h4 class="footer-reveal-col-title">Services</h4>
+            <ul class="footer-reveal-link-list">
+              <li><span class="footer-reveal-static-item">Website Development</span></li>
+              <li><span class="footer-reveal-static-item">AI Automation</span></li>
+              <li><span class="footer-reveal-static-item">CMS Setup</span></li>
+              <li><span class="footer-reveal-static-item">AI Agents</span></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Connect (Socials) -->
+          <div class="footer-reveal-col footer-reveal-social-col">
+            <h4 class="footer-reveal-col-title">Socials</h4>
+            <div class="footer-social-circle-row" aria-label="Social links">
+              <a href="https://wa.me/919893766368" target="_blank" rel="noopener noreferrer"
+                class="footer-circle-social-btn" aria-label="WhatsApp">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/buildora.tech_?avpt=NmZiYmh0NnAycjBj" target="_blank"
+                rel="noopener noreferrer" class="footer-circle-social-btn" aria-label="Instagram">
+                <svg width="20.5" height="20.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.2" y1="6.8" x2="17.21" y2="6.8" />
+                </svg>
+              </a>
+              <a href="https://github.com/priyanshu-dwivedii" target="_blank" rel="noopener noreferrer"
+                class="footer-circle-social-btn" aria-label="GitHub">
+                <svg width="21" height="21" viewBox="1 1 22 22" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3. BOTTOM UTILITY BAR (Copyright) -->
+        <div class="footer-reveal-bottom-row">
+          <div class="footer-reveal-copy-wrap">
+            <span class="footer-reveal-copyright">&copy; 2026 Buildora Tech. All rights reserved.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle bottom ambient bloom -->
+      <div class="footer-reveal-ambient-glow" aria-hidden="true"></div>
+    </footer>
+  </main>
+
+  <!-- BACKDROP OVERLAY -->
+  <div class="suho-menu-backdrop" id="suho-menu-backdrop" aria-hidden="true"></div>
+
+  <!-- FLOATING CARD MENU MODAL (EXACT SPEC MATCH) -->
+  <aside class="suho-card-menu-modal" id="suho-primary-menu-modal" aria-hidden="true" aria-label="Site Navigation">
+    <div class="suho-card-menu-inner">
+      <nav class="suho-card-menu-nav">
+        <ul class="suho-card-nav-list">
+          <li class="suho-card-nav-item">
+            <a href="#about" class="suho-roll-link" data-link="About">
+              <span class="roll-track">
+                <span class="roll-line roll-line-1">About</span>
+                <span class="roll-line roll-line-2" aria-hidden="true">About</span>
+              </span>
+            </a>
+          </li>
+          <li class="suho-card-nav-item">
+            <a href="#shorts" class="suho-roll-link" data-link="Work">
+              <span class="roll-track">
+                <span class="roll-line roll-line-1">Work</span>
+                <span class="roll-line roll-line-2" aria-hidden="true">Work</span>
+              </span>
+            </a>
+          </li>
+          <li class="suho-card-nav-item">
+            <a href="#shorts" class="suho-roll-link" data-link="Shorts">
+              <span class="roll-track">
+                <span class="roll-line roll-line-1">Shorts</span>
+                <span class="roll-line roll-line-2" aria-hidden="true">Shorts</span>
+              </span>
+            </a>
+          </li>
+          <li class="suho-card-nav-item">
+            <a href="#personal-edits" class="suho-roll-link" data-link="Personal Edits">
+              <span class="roll-track">
+                <span class="roll-line roll-line-1">Personal Edits</span>
+                <span class="roll-line roll-line-2" aria-hidden="true">Personal Edits</span>
+              </span>
+            </a>
+          </li>
+          <li class="suho-card-nav-item">
+            <a href="#enquiry" class="suho-roll-link" data-link="Enquiry">
+              <span class="roll-track">
+                <span class="roll-line roll-line-1">Project Enquiry</span>
+                <span class="roll-line roll-line-2" aria-hidden="true">Project Enquiry</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="suho-card-menu-cta-wrap">
+          <a href="#contact" class="suho-card-menu-cta">GET IN TOUCH</a>
+        </div>
+      </nav>
+
+      <!-- BOTTOM BAR INSIDE THE CARD -->
+      <div class="suho-card-menu-bottom-bar">
+        <div class="suho-card-menu-logo" aria-hidden="true">
+          <svg viewBox="0 0 26 20" fill="currentColor">
+            <path d="M1 3c8 0 11 6 11 15C4 18 1 12 1 3zM25 3c-8 0-11 6-11 15 8 0 11-6 11-15z" />
+          </svg>
+        </div>
+        <div class="suho-card-menu-current-section" id="suho-card-menu-current-section">HOME</div>
+        <button type="button" class="suho-card-menu-close-btn" id="suho-menu-close-btn"
+          aria-label="Close navigation menu">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 4l12 12M16 4L4 16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Multi-step Enquiry Form Modal (Restored from Earlier Version) -->
+  <div class="form__container" style="display: none;">
+    <div class="form__wrap w-form">
+      <div class="form-progress-bar-wrap">
+        <div class="form-progress-bar-fill" id="form-progress-fill"></div>
+      </div>
+      <form id="email-form" name="email-form" data-name="Email Form" method="get" class="form" aria-label="Email Form">
+        <div class="question-wrap">
+          <a href="#" class="close-button w-inline-block" aria-label="Close form modal">
+            <svg class="close-icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round">
+              <path d="M4 4l12 12M16 4L4 16" />
+            </svg>
+          </a>
+
+          <!-- Step 1: Project Needs -->
+          <div class="q is-1 is-active">
+            <div class="step-nav-row">
+              <div class="project-num is-form">
+                <div class="num-txt">01</div>
+                <div class="num-txt">/</div>
+                <div class="num-txt">05</div>
+              </div>
+            </div>
+            <div class="form__intro">Average questionnaire time: 2 minutes</div>
+            <div class="question__title">What are your primary project needs?</div>
+            <div class="radio__buttons--wrapper">
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Need" id="Website-Opt" value="Website Design & Development">
+                <span class="radio-txt w-form-label">Website Design &amp; Development</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Need" id="Branding-Opt" value="Branding, UI/UX & Website">
+                <span class="radio-txt w-form-label">Branding, UI/UX &amp; Website</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Need" id="Photo-Opt" value="AI Agents & Workflows">
+                <span class="radio-txt w-form-label">AI Agents &amp; Intelligent Workflows</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Need" id="Creative-Opt" value="Custom Websites & Platforms">
+                <span class="radio-txt w-form-label">Custom Websites &amp; Digital Platforms</span>
+              </label>
+            </div>
+            <div class="q__photos">
+              <div class="question__title text-white">Prefer direct email? Reach us at:</div>
+              <a href="mailto:tech.buildoraa@gmail.com?subject=Project%20Enquiry%20-%20Buildora%20Tech"
+                class="cta is--reverse w-button">tech.buildoraa@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- Step 2: Timeline / Deadline -->
+          <div class="q is-22">
+            <div class="step-nav-row">
+              <div class="project-num is-form">
+                <div class="num-txt">02</div>
+                <div class="num-txt">/</div>
+                <div class="num-txt">05</div>
+              </div>
+              <a href="#" class="back-button w-inline-block" aria-label="Previous step">
+                <svg class="back-arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 8H1M8 15L1 8l7-7" />
+                </svg>
+                <span>Back</span>
+              </a>
+            </div>
+            <div class="question__title">When do you need the project completed?</div>
+            <div class="radio__buttons--wrapper">
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Deadline" id="ASAP" value="As soon as possible">
+                <span class="radio-txt w-form-label">As soon as possible</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Deadline" id="2Months" value="Within 2 months">
+                <span class="radio-txt w-form-label">Within 2 months</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Deadline" id="6Months" value="Within 6 months">
+                <span class="radio-txt w-form-label">Within 6 months</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Deadline" id="Flexible" value="Flexible">
+                <span class="radio-txt w-form-label">Flexible / In planning</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Estimated Budget -->
+          <div class="q is-3">
+            <div class="step-nav-row">
+              <div class="project-num is-form">
+                <div class="num-txt">03</div>
+                <div class="num-txt">/</div>
+                <div class="num-txt">05</div>
+              </div>
+              <a href="#" class="back-button w-inline-block" aria-label="Previous step">
+                <svg class="back-arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 8H1M8 15L1 8l7-7" />
+                </svg>
+                <span>Back</span>
+              </a>
+            </div>
+            <div class="question__title">What is your estimated project budget? (optional)</div>
+            <div class="radio__buttons--wrapper">
+              <input class="txt-field w-input" maxlength="256" name="Project-Budget" placeholder="" type="text"
+                id="Project-Budget">
+              <a href="#" class="radio__button w-button btn-next-step">Continue</a>
+            </div>
+          </div>
+
+          <!-- Step 4: Source / Referral -->
+          <div class="q is-44">
+            <div class="step-nav-row">
+              <div class="project-num is-form">
+                <div class="num-txt">04</div>
+                <div class="num-txt">/</div>
+                <div class="num-txt">05</div>
+              </div>
+              <a href="#" class="back-button w-inline-block" aria-label="Previous step">
+                <svg class="back-arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 8H1M8 15L1 8l7-7" />
+                </svg>
+                <span>Back</span>
+              </a>
+            </div>
+            <div class="question__title">How did you hear about Buildora Tech?</div>
+            <div class="radio__buttons--wrapper">
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Source" id="S1" value="Google Search">
+                <span class="radio-txt w-form-label">Google Search</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Source" id="S2" value="Referral">
+                <span class="radio-txt w-form-label">Client Referral / Word of mouth</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Source" id="S3" value="Previous Work">
+                <span class="radio-txt w-form-label">A Previous Project</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Source" id="S4" value="Social Media">
+                <span class="radio-txt w-form-label">Social Media &amp; Portfolio</span>
+              </label>
+              <label class="radio__button w-radio">
+                <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio w-radio-input"></div>
+                <input type="radio" name="Source" id="S5" value="Other">
+                <span class="radio-txt w-form-label">Other</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 5: Contact Details & Submit -->
+          <div class="q is-55">
+            <div class="step-nav-row">
+              <div class="project-num is-form">
+                <div class="num-txt">05</div>
+                <div class="num-txt">/</div>
+                <div class="num-txt">05</div>
+              </div>
+              <a href="#" class="back-button w-inline-block" aria-label="Previous step">
+                <svg class="back-arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 8H1M8 15L1 8l7-7" />
+                </svg>
+                <span>Back</span>
+              </a>
+            </div>
+            <div class="question__title">Finally, provide your details so we can get in touch promptly.</div>
+            <div class="radio__buttons--wrapper">
+              <div class="form-row">
+                <input class="txt-field is-half w-input" autofocus="true" maxlength="256" name="Full-Name"
+                  placeholder="Full name *" type="text" id="Full-Name" required>
+                <input class="txt-field is-half w-input" maxlength="256" name="Company-Name" placeholder="Company name"
+                  type="text" id="Company-Name">
+              </div>
+              <div class="form-row">
+                <input class="txt-field is-half w-input" maxlength="256" name="Email-Address"
+                  placeholder="Email address *" type="email" id="Email-Address" required>
+                <input class="txt-field is-half w-input" maxlength="256" name="Phone-Number"
+                  placeholder="Phone number (optional)" type="tel" id="Phone-Number">
+              </div>
+              <textarea placeholder="Describe your project, timeline, and goals..." maxlength="5000"
+                id="Project-Message" name="Project-Message" class="txt-field is-msg w-input"></textarea>
+              <input type="submit" data-wait="Preparing email..." class="radio__button w-button" value="Submit Enquiry">
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="success w-form-done" tabindex="-1" role="region" aria-label="Email Form success">
+        <a href="#" class="close-button w-inline-block" aria-label="Close modal">
+          <svg class="close-icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <path d="M4 4l12 12M16 4L4 16" />
+          </svg>
+        </a>
+        <div class="success__text"><span class="success-heading"
+            style="font-size: 1.8rem; font-weight: 700; display: block; margin-bottom: 0.5rem;">Thank You<br></span>Your
+          enquiry has been prepared. We will get back to you promptly 👋
+        </div>
+      </div>
+      <div class="error w-form-fail" tabindex="-1" role="region" aria-label="Email Form failure">
+        <div class="error__txt">Please contact us directly at <a
+            href="mailto:tech.buildoraa@gmail.com?subject=Project%20Enquiry%20-%20Buildora%20Tech" class="error__txt"
+            style="text-decoration: underline;">tech.buildoraa@gmail.com</a></div>
+      </div>
+    </div>
+
+    <div class="close-form-div" aria-label="Close backdrop"></div>
+  </div>
+
+  <script src="./assets/js/jquery.min.js"></script>
+  <script src="./script.js?v=4.0"></script>
+  <!-- 3D WebGL Engine & Suho Smooth Scroll Animation Suite -->
+  <script src="./assets/js/three.min.js"></script>
+  <script src="./assets/js/sanctuary_webgl.js"></script>
+  <script src="./assets/js/lenis.min.js"></script>
+  <script src="./assets/js/gsap.min.js"></script>
+  <script src="./assets/js/ScrollTrigger.min.js"></script>
+  <script src="./assets/js/suho_interactions.js?v=4.1"></script>
+
+
+  <script>
+
+    (() => {
+      /* ---------- EDIT THESE ---------- */
+      const FRAMES = './frames/', COUNT = 242, EXT = '.webp', DOOR_FRAME = 222;
+      const WORDS = [['Custom Websites', 0], ['AI Agents', 80], ['AI Automation', 160]]; // [text, frame it appears at]
+
+      const root = document.getElementById('bh'), $ = s => root.querySelector(s);
+      const hero = $('.hero'), cv = $('canvas'), ctx = cv.getContext('2d');
+      const wordEl = $('.word'), copy = $('.copy'), cue = $('.cue'), keep = $('.keep'), credit = $('.credit'),
+        pill = $('#pill'), pillLabel = $('#pillLabel'), about = document.getElementById('about'), bar = $('.load');
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+      /* ---- frame sequence ---- */
+      const imgs = new Array(COUNT); let loaded = 0, drawn = -1;
+      let doorCanvasesDrawn = false;
+
+      function updateDoorCanvases() {
+        const im = imgs[DOOR_FRAME] || imgs[220] || imgs[200];
+        if (!im || !im.naturalWidth) return;
+        const w = innerWidth, h = innerHeight;
+        const d = Math.min(devicePixelRatio || 1, 2);
+        const doorCanvasLeft = document.getElementById('doorCanvasLeft');
+        const doorCanvasRight = document.getElementById('doorCanvasRight');
+        if (doorCanvasLeft && doorCanvasRight) {
+          const halfW = Math.round((w / 2) * d);
+          const fullH = Math.round(h * d);
+          const fullW = Math.round(w * d);
+
+          doorCanvasLeft.width = halfW;
+          doorCanvasLeft.height = fullH;
+          doorCanvasRight.width = halfW;
+          doorCanvasRight.height = fullH;
+
+          const ctxL = doorCanvasLeft.getContext('2d');
+          const ctxR = doorCanvasRight.getContext('2d');
+
+          const s = Math.max(fullW / im.naturalWidth, fullH / im.naturalHeight);
+          const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+          const dx = (fullW - dw) / 2, dy = (fullH - dh) / 2;
+
+          ctxL.drawImage(im, dx, dy, dw, dh);
+          ctxR.drawImage(im, dx - halfW, dy, dw, dh);
+          doorCanvasesDrawn = true;
+        }
+      }
+      window.updateDoorCanvases = updateDoorCanvases;
+      window.bhImgs = imgs;
+
+      function load(i) {
+        return new Promise(res => {
+          const im = new Image(); im.decoding = 'async';
+          im.onload = im.onerror = () => {
+            imgs[i] = im;
+            bar.style.width = (++loaded / COUNT * 100) + '%';
+            if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
+              updateDoorCanvases();
+            }
+            if (loaded === COUNT) {
+              setTimeout(() => bar.style.opacity = 0, 400);
+              updateDoorCanvases();
+            }
+            res();
+          };
+          im.src = FRAMES + String(i).padStart(3, '0') + EXT;
+        });
+      }
+      (async () => { await load(0); draw(0); for (let i = 1; i < COUNT; i += 1) { await load(i); } })();   // sequential = frame 0 first, then in scroll order
+
+      function size() {
+        const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+        cv.width = w * d; cv.height = h * d; drawn = -1;
+        doorCanvasesDrawn = false;
+        updateDoorCanvases();
+      }
+      function draw(i) {
+        i = Math.round(i);
+        let im = imgs[i];
+        if (!im || !im.naturalWidth) { for (let k = 1; k < COUNT && !(im && im.naturalWidth); k++) im = imgs[i - k] || imgs[i + k]; }   // nearest loaded frame
+        if (!im || !im.naturalWidth || i === drawn) return;
+        drawn = i;
+        const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      }
+      window.drawHeroFrame = draw;
+      addEventListener('resize', size); size();
+
+      /* ---- scramble word swap ---- */
+      const GL = '!<>-_\\/[]{}=+*^?#abcdefghijklmnop'; let scr = 0;
+      function swap(to) {
+        if (!wordEl) return;
+        const from = wordEl.textContent.replace(/\s+$/, ''), len = Math.max(from.length, to.length);
+        const q = [...Array(len)].map((_, i) => ({ f: from[i] || '', t: to[i] || '', s: Math.random() * 12 | 0, e: 12 + Math.random() * 16 | 0 }));
+        cancelAnimationFrame(scr); let fr = 0;
+        (function step() {
+          let out = '', done = 0;
+          q.forEach(c => { if (fr >= c.e) { done++; out += c.t; } else if (fr >= c.s) { if (!c.c || Math.random() < .3) c.c = GL[Math.random() * GL.length | 0]; out += `<i>${c.c}</i>`; } else out += c.f; });
+          wordEl.innerHTML = out; fr++; if (done < len) scr = requestAnimationFrame(step);
+        })();
+      }
+      window.swapHeroWord = swap;
+      window.heroWords = WORDS;
+
+      // Headline hover solid/outline swap & custom magnetic cursor
+      const headlineWrap = document.getElementById('heroHeadlineWrap');
+      const line1 = headlineWrap ? headlineWrap.querySelector('.hero-ref-headline-1') : null;
+      const line2 = headlineWrap ? headlineWrap.querySelector('.hero-ref-headline-2') : null;
+      const follower = document.getElementById('heroCursorFollower');
+
+      if (headlineWrap && line1 && line2) {
+        line1.addEventListener('mouseenter', () => {
+          headlineWrap.classList.add('hover-line-1');
+          headlineWrap.classList.remove('hover-line-2');
+        });
+        line1.addEventListener('mouseleave', () => {
+          headlineWrap.classList.remove('hover-line-1');
+        });
+
+        line2.addEventListener('mouseenter', () => {
+          headlineWrap.classList.add('hover-line-2');
+          headlineWrap.classList.remove('hover-line-1');
+        });
+        line2.addEventListener('mouseleave', () => {
+          headlineWrap.classList.remove('hover-line-2');
+        });
+
+        if (follower) {
+          let mouseX = -100, mouseY = -100;
+          let posX = -100, posY = -100;
+          let isHovering = false;
+
+          headlineWrap.addEventListener('mouseenter', () => {
+            isHovering = true;
+            follower.classList.add('is-active');
+          });
+          headlineWrap.addEventListener('mouseleave', () => {
+            isHovering = false;
+            follower.classList.remove('is-active');
+          });
+
+          window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+          }, { passive: true });
+
+          (function animCursor() {
+            if (isHovering || Math.abs(mouseX - posX) > 0.4 || Math.abs(mouseY - posY) > 0.4) {
+              posX += (mouseX - posX) * 0.22;
+              posY += (mouseY - posY) * 0.22;
+              follower.style.left = posX.toFixed(1) + 'px';
+              follower.style.top = posY.toFixed(1) + 'px';
+            }
+            requestAnimationFrame(animCursor);
+          })();
+        }
+      }
+
+
+
+    })();
+
+  </script>
+</body>
+
+</html>

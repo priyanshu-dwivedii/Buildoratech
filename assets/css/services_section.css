@@ -1,0 +1,343 @@
+/* ==========================================================================
+   BUILDORA TECH - DISCOVER OUR SERVICES (TICKER MARQUEE ACCORDION)
+   Faithful to the luxury menu editorial ticker aesthetic
+   ========================================================================== */
+
+.sv-section {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  padding: clamp(70px, 8vw, 120px) 0 clamp(80px, 9vw, 130px) 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sv-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto clamp(40px, 5vw, 64px) auto;
+  padding: 0 24px;
+}
+
+.sv-title {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(38px, 4.8vw, 64px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.sv-subtitle {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* ==================== FULL-WIDTH ROWS LIST ==================== */
+.sv-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sv-row {
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #0d0d0d;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  height: clamp(100px, 10vw, 140px);
+  display: flex;
+  align-items: center;
+  outline: none;
+}
+
+.sv-row:last-child {
+  border-bottom: none;
+}
+
+/* Static Default State: Centered Large Title on Dark */
+.sv-row-static {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+  padding: 0 24px;
+}
+
+.sv-row-static-title {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(38px, 5.8vw, 76px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Active / Hovered Marquee Wrapper: Full-width White Ribbon */
+.sv-marquee-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.sv-row:hover,
+.sv-row.is-active,
+.sv-row:focus-visible {
+  background-color: #ffffff;
+}
+
+.sv-row:hover .sv-row-static,
+.sv-row.is-active .sv-row-static,
+.sv-row:focus-visible .sv-row-static {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.sv-row:hover .sv-marquee-wrap,
+.sv-row.is-active .sv-marquee-wrap,
+.sv-row:focus-visible .sv-marquee-wrap {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Infinite Marquee Track */
+.sv-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: svMarqueeScroll 18s linear infinite;
+}
+
+.sv-row:hover .sv-marquee-track,
+.sv-row.is-active .sv-marquee-track {
+  animation-play-state: running;
+}
+
+@keyframes svMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.sv-marquee-segment {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sv-marquee-text {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(42px, 6vw, 82px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #0d0d0d;
+  white-space: nowrap;
+  padding: 0 clamp(16px, 2.5vw, 36px);
+}
+
+.sv-pill-capsule {
+  width: clamp(100px, 11vw, 146px);
+  height: clamp(52px, 5.5vw, 74px);
+  border-radius: 9999px;
+  border: 2px solid #0d0d0d;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  background-color: #0d0d0d;
+  margin: 0 clamp(12px, 1.8vw, 24px);
+}
+
+.sv-pill-capsule img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==================== DETAILS DRAWER / MODAL ==================== */
+.sv-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sv-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sv-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 520px;
+  background-color: #141414;
+  color: #ffffff;
+  z-index: 10001;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: clamp(32px, 5vw, 48px);
+  overflow-y: auto;
+}
+
+.sv-drawer.is-open {
+  transform: translateX(0);
+}
+
+.sv-drawer-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 8px;
+  margin-bottom: 24px;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.sv-drawer-close:hover {
+  opacity: 1;
+}
+
+.sv-drawer-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: #f5a623;
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.sv-drawer-title {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sv-drawer-tagline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: #a0a0a0;
+  margin-bottom: 24px;
+}
+
+.sv-drawer-desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin-bottom: 32px;
+}
+
+.sv-drawer-scope-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c8c8c;
+  margin-bottom: 14px;
+}
+
+.sv-drawer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-drawer-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  color: #e0e0e0;
+}
+
+.sv-drawer-item-icon {
+  color: #f5a623;
+  font-weight: 700;
+}
+
+.sv-drawer-goodfor {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: #999999;
+  margin-bottom: 36px;
+}
+
+.sv-drawer-goodfor strong {
+  color: #ffffff;
+}
+
+.sv-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #f5a623;
+  color: #121212;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.sv-drawer-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}

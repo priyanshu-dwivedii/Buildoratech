@@ -1,0 +1,503 @@
+/* ==========================================================================
+   MINIMAL CAROUSEL COMPONENT
+   Faithful recreation of Skiper UI / Framer Motion FLIP Card Expansion
+   Scaled generously to command the Recent Projects section.
+   ========================================================================== */
+
+.minimal-carousel-section {
+  width: 100%;
+  max-width: min(880px, 86vw);
+  margin: 30px auto 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+}
+
+/* Slots for layout stability */
+.mc-active-slot {
+  width: 100%;
+  height: clamp(360px, 40vh, 430px);
+  min-height: clamp(360px, 40vh, 430px);
+  position: relative;
+}
+
+.mc-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.8vw, 22px);
+  width: 100%;
+  margin-top: clamp(16px, 2vh, 24px);
+  box-sizing: border-box;
+}
+
+/* ==================== CARD BASE ==================== */
+.mc-card {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #ffffff;
+  user-select: none;
+  will-change: transform, box-shadow, border-radius;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Glass shine overlay */
+.mc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Inner content container */
+.mc-card-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* ==================== EXPANDED (HERO) STATE ==================== */
+.mc-card.is-expanded {
+  width: 100%;
+  height: clamp(360px, 40vh, 430px);
+  min-height: clamp(360px, 40vh, 430px);
+  border-radius: clamp(32px, 3vw, 42px);
+  padding: clamp(32px, 3.2vw, 46px) clamp(34px, 3.6vw, 50px);
+  cursor: default;
+}
+
+.mc-card.is-expanded.mc-theme-spending {
+  background-color: #2B7FFF;
+  box-shadow: 0 28px 60px -15px rgba(43, 127, 255, 0.5), 0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.mc-card.is-expanded.mc-theme-gxuri {
+  background-color: #AD46FF;
+  box-shadow: 0 28px 60px -15px rgba(173, 70, 255, 0.5), 0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.mc-card.is-expanded.mc-theme-savings {
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.8), 0 10px 30px -4px rgba(0, 0, 0, 0.6);
+}
+
+.mc-card.is-expanded.mc-theme-yield {
+  background-color: #00B8DB;
+  box-shadow: 0 28px 60px -15px rgba(0, 184, 219, 0.5), 0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== COLLAPSED (THUMBNAIL) STATE ==================== */
+.mc-card.is-collapsed {
+  width: 100%;
+  height: clamp(165px, 18vh, 205px);
+  min-height: clamp(165px, 18vh, 205px);
+  border-radius: clamp(22px, 2.2vw, 28px);
+  padding: clamp(18px, 1.8vw, 24px) clamp(18px, 1.8vw, 24px);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.mc-card.is-collapsed:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 36px -8px rgba(0, 0, 0, 0.5);
+}
+
+.mc-card.is-collapsed:active {
+  transform: scale(0.97);
+}
+
+.mc-card.is-collapsed.mc-theme-spending {
+  background-color: #2B7FFF;
+  box-shadow: 0 12px 28px -6px rgba(43, 127, 255, 0.4);
+}
+
+.mc-card.is-collapsed.mc-theme-gxuri {
+  background-color: #AD46FF;
+  box-shadow: 0 12px 28px -6px rgba(173, 70, 255, 0.4);
+}
+
+.mc-card.is-collapsed.mc-theme-savings {
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.7);
+}
+
+.mc-card.is-collapsed.mc-theme-yield {
+  background-color: #00B8DB;
+  box-shadow: 0 12px 28px -6px rgba(0, 184, 219, 0.4);
+}
+
+/* ==================== CARD HEADER ==================== */
+.mc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.mc-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #ffffff;
+}
+
+.mc-card-icon svg {
+  display: block;
+  transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mc-card.is-expanded .mc-card-icon svg {
+  width: clamp(44px, 4.2vw, 56px);
+  height: clamp(44px, 4.2vw, 56px);
+}
+
+.mc-card.is-collapsed .mc-card-icon svg {
+  width: clamp(24px, 2.2vw, 30px);
+  height: clamp(24px, 2.2vw, 30px);
+}
+
+/* Actions in Header */
+.mc-actions-top {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Copy Button */
+.mc-btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: none;
+  outline: none;
+  border-radius: 9999px;
+  padding: clamp(8px, 0.9vw, 11px) clamp(18px, 1.6vw, 24px);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(14px, 1.2vw, 16.5px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.mc-btn-copy:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+.mc-btn-copy:active {
+  transform: scale(0.96);
+}
+
+.mc-btn-copy.is-copied {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.mc-btn-copy svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* More Options Button */
+.mc-btn-more {
+  width: clamp(32px, 2.8vw, 38px);
+  height: clamp(32px, 2.8vw, 38px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.2s;
+}
+
+.mc-btn-more:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: scale(1.08);
+}
+
+.mc-btn-more svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Dynamic cross-fading of header buttons */
+.mc-card.is-expanded .mc-btn-copy {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  position: relative;
+}
+
+.mc-card.is-expanded .mc-btn-more {
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.mc-card.is-collapsed .mc-btn-copy {
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.mc-card.is-collapsed .mc-btn-more {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  position: relative;
+}
+
+/* ==================== CARD FOOTER ==================== */
+.mc-card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.mc-card-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.mc-card-title {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  transition: font-size 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mc-card-value {
+  color: rgba(255, 255, 255, 0.74);
+  font-weight: 600;
+  margin: 0;
+  transition: font-size 0.5s cubic-bezier(0.25, 1, 0.5, 1), margin-top 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mc-card.is-expanded .mc-card-title {
+  font-size: clamp(36px, 4vw, 50px);
+  line-height: 1.12;
+}
+
+.mc-card.is-expanded .mc-card-value {
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.25;
+  margin-top: 6px;
+}
+
+.mc-card.is-collapsed .mc-card-title {
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-card.is-collapsed .mc-card-value {
+  font-size: clamp(13.5px, 1.3vw, 16.5px);
+  line-height: 1.2;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* Edit Button */
+.mc-btn-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: none;
+  outline: none;
+  border-radius: 9999px;
+  padding: clamp(10px, 1vw, 13px) clamp(24px, 2.2vw, 34px);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(14.5px, 1.2vw, 16.5px);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.2s ease;
+}
+
+.mc-btn-edit:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+.mc-btn-edit:active {
+  transform: scale(0.96);
+}
+
+.mc-card.is-expanded .mc-btn-edit {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  position: relative;
+}
+
+.mc-card.is-collapsed .mc-btn-edit {
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+/* ==================== TOAST NOTIFICATION ==================== */
+.mc-toast {
+  position: absolute;
+  top: -54px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(18, 18, 18, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-size: 14.5px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 100;
+  white-space: nowrap;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+.mc-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .minimal-carousel-section {
+    max-width: 100%;
+    margin: 20px auto 10px;
+  }
+
+  .mc-active-slot,
+  .mc-card.is-expanded {
+    height: 270px;
+    min-height: 270px;
+    border-radius: 26px;
+    padding: 24px 22px;
+  }
+
+  .mc-card.is-expanded .mc-card-title {
+    font-size: 30px;
+  }
+
+  .mc-card.is-expanded .mc-card-value {
+    font-size: 20px;
+  }
+
+  .mc-cards-row {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .mc-card.is-collapsed {
+    height: 135px;
+    min-height: 135px;
+    border-radius: 20px;
+    padding: 14px 14px;
+  }
+
+  .mc-card.is-collapsed .mc-card-title {
+    font-size: 14px;
+  }
+
+  .mc-card.is-collapsed .mc-card-value {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .minimal-carousel-section {
+    padding: 0 4px;
+  }
+
+  .mc-active-slot,
+  .mc-card.is-expanded {
+    height: 230px;
+    min-height: 230px;
+    padding: 20px 18px;
+    border-radius: 22px;
+  }
+
+  .mc-card.is-expanded .mc-card-title {
+    font-size: 24px;
+  }
+
+  .mc-card.is-expanded .mc-card-value {
+    font-size: 17px;
+  }
+
+  .mc-cards-row {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .mc-card.is-collapsed {
+    height: 112px;
+    min-height: 112px;
+    border-radius: 16px;
+    padding: 12px 10px;
+  }
+
+  .mc-card.is-collapsed .mc-card-title {
+    font-size: 12px;
+  }
+
+  .mc-card.is-collapsed .mc-card-value {
+    font-size: 10.5px;
+  }
+}

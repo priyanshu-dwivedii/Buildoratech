@@ -1,0 +1,124 @@
+/* ==========================================================================
+   BUILDORA TECH - TYPOGRAPHY SYSTEM
+   Applied strictly to all content sections EXCEPT the hero section.
+   Bold for bold letters, neutral for small letters (matching reference style).
+   ========================================================================== */
+
+/* 1. Global Headings & Bold Text outside the Hero section (Bold: 700 / 800) */
+/* removed page-content-wrapper h1-h6 override */
+
+/* Extra bold for display marquee titles */
+.sv-row-static-title,
+.sv-marquee-text {
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* 2. Global Small Letters & Body Text outside the Hero section (Neutral: 400 / 300) */
+.page-content-wrapper,
+.page-content-wrapper p,
+.page-content-wrapper a,
+.page-content-wrapper li,
+.page-content-wrapper button,
+.page-content-wrapper input,
+.page-content-wrapper textarea,
+.page-content-wrapper select,
+.page-content-wrapper label,
+.page-content-wrapper span:not([class*="w-icon-"]):not([class*="icon"]):not(.cursor *):not(.sv-mono):not(.sv-row-num):not(.sv-count-badge):not(.sv-category-label):not(.sv-intro-count):not(.sv-intro-desc):not(.sv-tag):not(.sv-checklist-item *):not(.sv-type-spec *):not(.sv-browser-url):not(.sv-cart-badge *):not(.sv-product-name):not(.sv-product-price):not(.sv-product-add):not(.sv-tier-badge):not(.sv-tier-title):not(.sv-ai-status *):not(.sv-chip *):not(.sv-bar-clear):not(.sv-drawer-num):not(.sv-drawer-tagline):not(.sv-drawer-item *):not(.sv-drawer-scope-title):not(.sv-drawer-goodfor *):not(.cover-char):not(.cover-word):not(.cover-title-line):not(.selected-works-module-scss-module__empi-a__coverTitle *):not(#about *):not([class*="ba9t6W"]):not([class*="ba9t6W"] *):not(.dossier-display-title):not(.dossier-display-title *),
+.section:not(.hero-ref):not(#hero),
+.section:not(.hero-ref):not(#hero) p,
+.section:not(.hero-ref):not(#hero) a,
+.section:not(.hero-ref):not(#hero) li,
+.section:not(.hero-ref):not(#hero) button,
+.section:not(.hero-ref):not(#hero) input,
+.section:not(.hero-ref):not(#hero) textarea,
+.section:not(.hero-ref):not(#hero) select,
+.section:not(.hero-ref):not(#hero) label,
+.section:not(.hero-ref):not(#hero) .text-white,
+.minimal-carousel-section p,
+.minimal-carousel-section span:not(.mc-card-badge),
+.minimal-carousel-section .mc-detail-desc,
+.minimal-carousel-section .mc-card-value,
+.footer:not(.hero-ref),
+.footer:not(.hero-ref) * {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* Light / Neutral subtitles (like "Mixology at its finest, crafted with precision.") */
+.sv-subtitle,
+.minimal-carousel-section .mc-detail-desc,
+p.subtext,
+p.subtitle,
+.text-muted,
+.is--subtext {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* 3. Monospace Category Kickers & Tags (like "BAR" in reference) */
+.sv-mono,
+.sv-row-num,
+.sv-category-label,
+.sv-intro-count,
+.sv-tag,
+.sv-tier-badge,
+.mc-card-badge,
+.sv-drawer-num,
+.sv-drawer-tagline {
+  font-family: 'IBM Plex Mono', monospace !important;
+}
+
+/* 4. Strict protection for the Hero Section (100% UNTOUCHED) */
+#hero,
+#hero *:not(.hero-ref-headline):not(.hero-ref-headline *),
+.hero-ref,
+.hero-ref *:not(.hero-ref-headline):not(.hero-ref-headline *) {
+  font-family: 'Sfprodisplay', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', Arial, sans-serif !important;
+}
+
+.hero-ref-headline {
+  font-family: 'Media Sans Semicondensed', 'Media sans extended', Impact, sans-serif !important;
+  font-weight: 700 !important;
+  line-height: 0.94 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.hero-ref-headline-1 {
+  color: #121212 !important;
+  -webkit-text-stroke: 0px transparent !important;
+}
+
+.hero-ref-headline-2 {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px #121212 !important;
+}
+
+.hero-ref-headline-wrap.hover-line-2 .hero-ref-headline-1 {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px #121212 !important;
+}
+
+.hero-ref-headline-wrap.hover-line-2 .hero-ref-headline-2 {
+  color: #121212 !important;
+  -webkit-text-stroke: 0px transparent !important;
+}
+
+.hero-ref-headline-wrap.hover-line-1 .hero-ref-headline-1 {
+  color: #121212 !important;
+  -webkit-text-stroke: 0px transparent !important;
+}
+
+.hero-ref-headline-wrap.hover-line-1 .hero-ref-headline-2 {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px #121212 !important;
+}
+
+/* 5. Protect icon glyphs */
+[class^="w-icon-"],
+[class*=" w-icon-"],
+.cursor,
+.cursor * {
+  font-family: webflow-icons, sans-serif !important;
+}

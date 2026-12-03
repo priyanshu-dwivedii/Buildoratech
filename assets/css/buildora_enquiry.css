@@ -1,0 +1,531 @@
+/* ==========================================================================
+   BUILDORA STUDIO CONTACT & INQUIRY SUITE (1:1 REFERENCE REDESIGN)
+   Luxury modern minimal layout matching reference image:
+   1. Cinematic Fluid Glass Hero Banner ("Contacts")
+   2. Main 2-Column Body: Left 2x2 Details Grid, Right Elevated Light Form Card
+   3. Grayscale Architectural Map Section with Floating Location Pin
+   ========================================================================== */
+
+section#enquiry,
+#enquiry.buildora-contact-suite-section,
+.buildora-contact-suite-section {
+  position: relative !important;
+  z-index: 30 !important;
+  margin-top: calc(-1 * var(--screen, 100vh)) !important;
+  background: #FAF8F5 !important;
+  color: #111215 !important;
+  padding: clamp(2.5rem, 5vh, 4rem) var(--page-gutter, 2.5rem) clamp(3.5rem, 6vh, 6rem) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  min-height: auto !important;
+  display: block !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-left-radius: clamp(24px, 3.5vw, 42px) !important;
+  border-bottom-right-radius: clamp(24px, 3.5vw, 42px) !important;
+  box-shadow: 0 35px 40px -20px rgba(0, 0, 0, 0.75) !important;
+  transition: background-color 0.4s ease !important;
+}
+
+/* Master Container */
+.contact-suite-container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 82rem !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(2.8rem, 5vh, 4.2rem) !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   1. TOP CINEMATIC CONTACT HERO BANNER
+   ========================================================================== */
+.contact-hero-banner {
+  position: relative !important;
+  width: 100% !important;
+  min-height: clamp(200px, 26vh, 280px) !important;
+  border-radius: clamp(18px, 2.4vw, 26px) !important;
+  overflow: hidden !important;
+  background-color: #08080a !important;
+  background-image: url('../img/contact_hero_fluid.jpg') !important;
+  background-size: cover !important;
+  background-position: center 42% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: clamp(1.8rem, 3.5vw, 2.8rem) clamp(2rem, 4.5vw, 3.6rem) !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18) !important;
+}
+
+.contact-banner-art-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(90deg, rgba(8, 8, 10, 0.72) 0%, rgba(8, 8, 10, 0.25) 50%, rgba(8, 8, 10, 0.7) 100%) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+/* Left: Logo Emblem & Title */
+.contact-banner-left {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.65rem !important;
+}
+
+.contact-banner-emblem {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  opacity: 0.95 !important;
+}
+
+.contact-banner-title {
+  font-family: var(--font-major, 'Plus Jakarta Sans', -apple-system, sans-serif) !important;
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.03em !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Right: Subtle Ambient Typography & Circular Wireframe */
+.contact-banner-right {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.contact-banner-watermark-text {
+  position: absolute !important;
+  right: 1.2rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) rotate(90deg) !important;
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  color: transparent !important;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35) !important;
+  opacity: 0.75 !important;
+  text-transform: capitalize !important;
+  white-space: nowrap !important;
+}
+
+.contact-banner-watermark-ring {
+  width: clamp(110px, 14vw, 150px) !important;
+  height: clamp(110px, 14vw, 150px) !important;
+  opacity: 0.65 !important;
+}
+
+/* Bottom Right Pill Breadcrumb */
+.contact-banner-breadcrumb {
+  position: absolute !important;
+  bottom: clamp(1rem, 2vw, 1.5rem) !important;
+  right: clamp(1.2rem, 2.5vw, 2rem) !important;
+  z-index: 4 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-radius: 9999px !important;
+  padding: 0.42rem 1.15rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16) !important;
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+.contact-breadcrumb-crumb {
+  color: rgba(17, 18, 21, 0.7) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+}
+
+.contact-breadcrumb-crumb:hover {
+  color: #111215 !important;
+}
+
+.contact-breadcrumb-dot {
+  color: rgba(17, 18, 21, 0.4) !important;
+}
+
+.contact-breadcrumb-current {
+  color: #111215 !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   2. MAIN 2-COLUMN SECTION (LEFT: INFO, RIGHT: ELEVATED FORM)
+   ========================================================================== */
+.contact-main-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1.05fr !important;
+  gap: clamp(2.5rem, 5vw, 5rem) !important;
+  align-items: start !important;
+}
+
+/* Left Column */
+.contact-info-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+.contact-tag-pill {
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: #e11d48 !important;
+  margin-bottom: 1.15rem !important;
+  display: inline-block !important;
+}
+
+.contact-main-heading {
+  font-family: var(--font-major, 'Plus Jakarta Sans', -apple-system, sans-serif) !important;
+  font-size: clamp(2rem, 3.4vw, 3.1rem) !important;
+  font-weight: 700 !important;
+  color: #111215 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.025em !important;
+  margin: 0 0 1.25rem 0 !important;
+}
+
+.contact-main-intro {
+  font-family: var(--font-major, 'Plus Jakarta Sans', -apple-system, sans-serif) !important;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem) !important;
+  color: rgba(17, 18, 21, 0.65) !important;
+  line-height: 1.6 !important;
+  margin: 0 0 2.5rem 0 !important;
+  max-width: 46ch !important;
+}
+
+/* 2x2 Details Grid */
+.contact-details-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: clamp(1.8rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.2rem) !important;
+  width: 100% !important;
+}
+
+.contact-detail-cell {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+.contact-detail-label {
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: #111215 !important;
+  margin-bottom: 0.45rem !important;
+}
+
+.contact-detail-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.2rem !important;
+}
+
+.contact-detail-val {
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: rgba(17, 18, 21, 0.72) !important;
+  text-decoration: none !important;
+  line-height: 1.5 !important;
+  transition: color 0.2s ease !important;
+}
+
+a.contact-detail-val:hover {
+  color: #e11d48 !important;
+}
+
+/* Standalone Social Icons (No rounded border or background) */
+.contact-social-icons-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.25rem !important;
+  margin-top: 0.35rem !important;
+}
+
+.contact-standalone-social-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #111215 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease !important;
+}
+
+.contact-standalone-social-link svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.contact-standalone-social-link:hover {
+  transform: translateY(-2px) scale(1.08) !important;
+  color: #e11d48 !important;
+}
+
+/* Right Column (Elevated Form Card) */
+.contact-form-col {
+  width: 100% !important;
+}
+
+.contact-form-card {
+  background: #f4f5f8 !important;
+  border-radius: clamp(20px, 2.5vw, 28px) !important;
+  padding: clamp(2rem, 3.8vw, 3.2rem) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.035) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.4rem !important;
+  box-sizing: border-box !important;
+}
+
+.contact-form-header {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.4rem !important;
+}
+
+.contact-form-title {
+  font-family: var(--font-major, 'Plus Jakarta Sans', -apple-system, sans-serif) !important;
+  font-size: clamp(1.4rem, 2vw, 1.85rem) !important;
+  font-weight: 700 !important;
+  color: #111215 !important;
+  margin: 0 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.contact-form-subtitle {
+  font-family: var(--font-major, 'Plus Jakarta Sans', -apple-system, sans-serif) !important;
+  font-size: 0.92rem !important;
+  color: rgba(17, 18, 21, 0.62) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.contact-form-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  width: 100% !important;
+}
+
+.contact-field-group {
+  width: 100% !important;
+  position: relative !important;
+}
+
+.contact-clean-input,
+.contact-clean-textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.09) !important;
+  border-radius: 12px !important;
+  padding: 0.95rem 1.25rem !important;
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.95rem !important;
+  color: #111215 !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.contact-clean-input::placeholder,
+.contact-clean-textarea::placeholder {
+  color: rgba(17, 18, 21, 0.42) !important;
+  font-weight: 400 !important;
+}
+
+.contact-clean-input:focus,
+.contact-clean-textarea:focus {
+  border-color: #111215 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(17, 18, 21, 0.08) !important;
+}
+
+.contact-clean-textarea {
+  resize: vertical !important;
+  min-height: 120px !important;
+  line-height: 1.55 !important;
+}
+
+/* Submit Pill Button */
+.contact-submit-pill-btn {
+  align-self: flex-start !important;
+  padding: 0.95rem 2.2rem !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  background: #111215 !important;
+  color: #ffffff !important;
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease !important;
+  margin-top: 0.4rem !important;
+}
+
+.contact-btn-arrow {
+  display: inline-block !important;
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+  transition: transform 0.2s ease !important;
+}
+
+.contact-submit-pill-btn:hover {
+  transform: translateY(-2px) !important;
+  background: #24262c !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16) !important;
+}
+
+.contact-submit-pill-btn:hover .contact-btn-arrow {
+  transform: translateX(4px) !important;
+}
+
+.contact-submit-pill-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Success Banner */
+.contact-form-success {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  padding: 0.95rem 1.25rem !important;
+  border-radius: 12px !important;
+  background: rgba(22, 163, 74, 0.1) !important;
+  border: 1px solid rgba(22, 163, 74, 0.25) !important;
+  color: #16a34a !important;
+  font-family: var(--font-major, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 0.9rem !important;
+}
+
+/* ==========================================================================
+   3. ARCHITECTURAL GRAYSCALE MAP CARD
+   ========================================================================== */
+.contact-map-wrapper {
+  position: relative !important;
+  width: 100% !important;
+}
+
+.contact-map-card {
+  position: relative !important;
+  width: 100% !important;
+  height: clamp(260px, 34vw, 390px) !important;
+  border-radius: clamp(18px, 2.4vw, 26px) !important;
+  overflow: hidden !important;
+  background: #e5e7eb !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06) !important;
+}
+
+.contact-map-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  filter: contrast(1.02) brightness(1.01) !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.contact-map-card:hover .contact-map-img {
+  transform: scale(1.025) !important;
+}
+
+.contact-map-overlay-hitbox {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 10 !important;
+  cursor: pointer !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .contact-main-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+
+  .contact-hero-banner {
+    min-height: 200px !important;
+  }
+}
+
+@media (max-width: 640px) {
+
+  section#enquiry,
+  #enquiry.buildora-contact-suite-section,
+  .buildora-contact-suite-section {
+    padding: 3rem 1.25rem !important;
+  }
+
+  .contact-hero-banner {
+    padding: 1.5rem 1.25rem !important;
+    min-height: 180px !important;
+  }
+
+  .contact-banner-right {
+    display: none !important;
+  }
+
+  .contact-details-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .contact-form-card {
+    padding: 1.6rem 1.25rem !important;
+  }
+
+  .contact-submit-pill-btn {
+    width: 100% !important;
+  }
+
+  .contact-map-info-badge {
+    position: static !important;
+    max-width: 100% !important;
+    border-radius: 0 0 clamp(18px, 2.4vw, 26px) clamp(18px, 2.4vw, 26px) !important;
+    box-shadow: none !important;
+  }
+
+  .contact-map-card {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .contact-map-iframe {
+    height: 240px !important;
+  }
+}

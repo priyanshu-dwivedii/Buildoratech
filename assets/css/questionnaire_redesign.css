@@ -1,0 +1,570 @@
+/* ==========================================================================
+   BUILDORA QUESTIONNAIRE MODAL - EDITORIAL REDESIGN
+   Ultra-clean, modern, minimalist studio aesthetic
+   Matching SF Pro Display typography & refined UI system
+   ========================================================================== */
+
+/* Outer Modal Overlay */
+.form__container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background: rgba(12, 12, 12, 0.64) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  z-index: 10000 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.form__container.is-active {
+  display: flex !important;
+  opacity: 1 !important;
+}
+
+/* Modal Card Surface */
+.form__wrap {
+  background: #ffffff !important;
+  color: #10100f !important;
+  border: 1px solid rgba(16, 16, 15, 0.08) !important;
+  border-radius: 24px !important;
+  padding: clamp(22px, 3vh, 28px) clamp(22px, 4vw, 32px) clamp(24px, 3.5vh, 30px) !important;
+  max-width: 580px !important;
+  width: 100% !important;
+  position: relative !important;
+  max-height: min(90vh, 720px) !important;
+  max-height: min(90dvh, 720px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(0, 0, 0, 0.03) !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+  transform: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 16, 15, 0.15) transparent;
+}
+
+.form__wrap::-webkit-scrollbar {
+  width: 5px;
+}
+
+.form__wrap::-webkit-scrollbar-thumb {
+  background: rgba(16, 16, 15, 0.15);
+  border-radius: 999px;
+}
+
+.form__wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Question Wrapper container inside form */
+.form__wrap .question-wrap {
+  position: relative !important;
+  width: 100% !important;
+}
+
+.form__wrap .q {
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+
+/* Stepper Progress Bar */
+.form-progress-bar-wrap {
+  width: 100% !important;
+  height: 3px !important;
+  background: rgba(16, 16, 15, 0.06) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  margin-bottom: clamp(12px, 1.8vh, 16px) !important;
+  position: relative !important;
+}
+
+.form-progress-bar-fill {
+  height: 100% !important;
+  background: #6D001A !important;
+  box-shadow: 0 0 8px rgba(109, 0, 26, 0.5) !important;
+  border-radius: 999px !important;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Minimal Circular Close Button */
+.form__container .close-button {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border-radius: 50% !important;
+  background: rgba(16, 16, 15, 0.04) !important;
+  border: 1px solid rgba(16, 16, 15, 0.08) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  z-index: 20 !important;
+  text-decoration: none !important;
+}
+
+.form__container .close-button:hover {
+  background: rgba(16, 16, 15, 0.09) !important;
+  transform: rotate(90deg) !important;
+  border-color: rgba(16, 16, 15, 0.18) !important;
+}
+
+.form__container .close-icon-svg {
+  width: 13px !important;
+  height: 13px !important;
+  stroke: #10100f !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* Step Top Navigation Row */
+.step-nav-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+  padding-right: 42px !important;
+  box-sizing: border-box !important;
+}
+
+/* Step Badge (01 / 05) */
+.project-num.is-form {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  color: #10100f !important;
+  background: rgba(16, 16, 15, 0.05) !important;
+  border: 1px solid rgba(16, 16, 15, 0.08) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-family: 'IBM Plex Mono', 'Geist Mono', monospace !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  position: static !important;
+  transform: none !important;
+}
+
+.project-num.is-form .num-txt {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: normal !important;
+  color: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  display: inline-block !important;
+  position: static !important;
+  transform: none !important;
+}
+
+/* Back Button (Previous Step) */
+.form__wrap .back-button {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: rgba(16, 16, 15, 0.6) !important;
+  font-family: 'IBM Plex Mono', 'Geist Mono', monospace !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 15, 0.04) !important;
+  border: 1px solid rgba(16, 16, 15, 0.08) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+}
+
+.form__wrap .back-button:hover {
+  background: rgba(16, 16, 15, 0.09) !important;
+  color: #10100f !important;
+  border-color: rgba(16, 16, 15, 0.16) !important;
+  transform: translateX(-1px) !important;
+}
+
+.form__wrap .back-arrow-svg {
+  width: 11px !important;
+  height: 11px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  transition: transform 0.2s ease !important;
+}
+
+.form__wrap .back-button:hover .back-arrow-svg {
+  transform: translateX(-2px) !important;
+}
+
+/* Time Estimate Subtitle */
+.form__intro {
+  font-family: 'IBM Plex Mono', 'Geist Mono', monospace !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: rgba(16, 16, 15, 0.45) !important;
+  margin-bottom: 20px !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
+.form__intro::before {
+  content: "•";
+  color: rgba(16, 16, 15, 0.35);
+  font-size: 1.1em;
+}
+
+/* Question Title - Matching SF Pro Display Editorial Headline */
+.question__title {
+  font-family: 'Sfprodisplay', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.72rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+  color: #10100f !important;
+  margin-bottom: 24px !important;
+  text-transform: none !important;
+  text-align: left !important;
+  max-width: 100% !important;
+}
+
+.question__title strong {
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* Radio Buttons Wrapper (Vertical List) */
+.radio__buttons--wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Modern Pill/Card Radio Option */
+.radio__button.w-radio {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  background: #fcfcfb !important;
+  color: #10100f !important;
+  border: 1px solid rgba(16, 16, 15, 0.1) !important;
+  border-radius: 14px !important;
+  padding: 11px 16px !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  text-align: left !important;
+}
+
+.radio__button.w-radio:hover {
+  background: #f4f4f1 !important;
+  border-color: rgba(16, 16, 15, 0.28) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
+}
+
+.radio__button.w-radio.is-selected {
+  background: #10100f !important;
+  color: #ffffff !important;
+  border-color: #10100f !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(16, 16, 15, 0.18) !important;
+}
+
+/* Custom Minimal Radio Indicator Dot */
+.radio__button .radio.w-radio-input {
+  position: static !important;
+  inset: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(16, 16, 15, 0.25) !important;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s ease !important;
+  float: none !important;
+}
+
+.radio__button.w-radio:hover .radio.w-radio-input {
+  border-color: rgba(16, 16, 15, 0.6) !important;
+}
+
+.radio__button.w-radio.is-selected .radio.w-radio-input {
+  border-color: #ffffff !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 4px #10100f !important;
+}
+
+/* Hidden Native Radio Input */
+.radio__button input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Option Label Typography */
+.radio__button .radio-txt {
+  font-family: 'Sfprodisplay', 'SF Pro Display', -apple-system, sans-serif !important;
+  color: inherit !important;
+  font-size: 0.98rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  margin-left: 14px !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  line-height: 1.35 !important;
+  display: inline-block !important;
+  text-transform: none !important;
+}
+
+/* Form Inputs (Steps 3 & 5) */
+.form__wrap .form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+}
+
+@media (max-width: 580px) {
+  .form__wrap .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+}
+
+.form__wrap .txt-field {
+  background: #fcfcfb !important;
+  border: 1px solid rgba(16, 16, 15, 0.14) !important;
+  color: #10100f !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  font-family: 'Sfprodisplay', 'SF Pro Display', -apple-system, sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.form__wrap .txt-field:focus {
+  background: #ffffff !important;
+  border-color: #10100f !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(16, 16, 15, 0.08) !important;
+}
+
+.form__wrap .txt-field::placeholder {
+  color: rgba(16, 16, 15, 0.38) !important;
+  font-weight: 400 !important;
+}
+
+.form__wrap textarea.txt-field.is-msg {
+  min-height: 80px !important;
+  max-height: 110px !important;
+  resize: vertical !important;
+  line-height: 1.45 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Primary Action Buttons (Continue in Step 3, Submit in Step 5) */
+.form__wrap .btn-next-step,
+.form__wrap .radio__button.btn-next-step,
+.form__wrap input[type="submit"].w-button {
+  background: #10100f !important;
+  color: #ffffff !important;
+  border: 1px solid #10100f !important;
+  font-family: 'Sfprodisplay', 'SF Pro Display', -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.96rem !important;
+  letter-spacing: 0.01em !important;
+  padding: 12px 22px !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  margin: 6px 0 0 0 !important;
+  box-shadow: 0 4px 14px rgba(16, 16, 15, 0.14) !important;
+  box-sizing: border-box !important;
+}
+
+.form__wrap .btn-next-step:hover,
+.form__wrap .radio__button.btn-next-step:hover,
+.form__wrap input[type="submit"].w-button:hover {
+  background: #252523 !important;
+  border-color: #252523 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 22px rgba(16, 16, 15, 0.22) !important;
+  color: #ffffff !important;
+}
+
+/* Direct Email Section (Bottom of Step 1) */
+.form__wrap .q__photos,
+.q__photos {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  padding: 12px 0 0 !important;
+  margin-top: 14px !important;
+  margin-bottom: 4px !important;
+  border-top: 1px solid rgba(16, 16, 15, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.form__wrap .q__photos .question__title {
+  font-family: 'IBM Plex Mono', 'Geist Mono', monospace !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: rgba(16, 16, 15, 0.5) !important;
+  margin-bottom: 0 !important;
+  font-weight: 500 !important;
+}
+
+.form__wrap .q__photos .question__title strong {
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+
+.form__wrap .q__photos .cta {
+  font-family: 'IBM Plex Mono', 'Geist Mono', monospace !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.04em !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 15, 0.04) !important;
+  border: 1px solid rgba(16, 16, 15, 0.1) !important;
+  color: #10100f !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.form__wrap .q__photos .cta:hover {
+  background: #10100f !important;
+  color: #ffffff !important;
+  border-color: #10100f !important;
+}
+
+/* Success & Fail States */
+.form__wrap .success.w-form-done {
+  text-align: center !important;
+  padding: 36px 16px !important;
+}
+
+.form__wrap .success-heading {
+  font-family: 'Sfprodisplay', 'SF Pro Display', -apple-system, sans-serif !important;
+  font-size: 1.85rem !important;
+  font-weight: 500 !important;
+  color: #10100f !important;
+  letter-spacing: -0.025em !important;
+  display: block !important;
+  margin-bottom: 10px !important;
+  text-transform: none !important;
+}
+
+.form__wrap .success__text {
+  font-family: 'Sfprodisplay', 'SF Pro Display', -apple-system, sans-serif !important;
+  font-size: 1.05rem !important;
+  color: rgba(16, 16, 15, 0.65) !important;
+  line-height: 1.55 !important;
+}
+
+.form__wrap .error.w-form-fail {
+  border-radius: 12px !important;
+  background: #fdf2f2 !important;
+  border: 1px solid #fecaca !important;
+  padding: 16px !important;
+  color: #991b1b !important;
+  font-size: 0.9rem !important;
+  margin-top: 14px !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .form__wrap {
+    padding: 28px 20px 22px !important;
+    border-radius: 20px !important;
+  }
+  .form__container .close-button {
+    top: -4px !important;
+    right: 0 !important;
+  }
+  .question__title {
+    font-size: 1.32rem !important;
+    margin-bottom: 18px !important;
+  }
+  .radio__button.w-radio {
+    padding: 14px 16px !important;
+  }
+  .radio__button .radio-txt {
+    font-size: 0.92rem !important;
+  }
+  .form__intro {
+    font-size: 0.66rem !important;
+    margin-bottom: 16px !important;
+  }
+}
