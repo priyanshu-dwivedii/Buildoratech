@@ -485,6 +485,10 @@
         gsap.set(reel, { autoAlpha: 0, y: 35 });
       }
 
+      const cachedPill = document.getElementById('pill');
+      const cachedPillLabel = document.getElementById('pillLabel');
+      let lastShiftPhase = -1;
+
       const shiftTl = gsap.timeline({
         scrollTrigger: {
           trigger: aboutSection,
@@ -494,30 +498,26 @@
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
-            if (p < 0.35) {
+            const phase = p < 0.35 ? 0 : (p < 0.66 ? 1 : (p < 0.85 ? 2 : 3));
+            if (phase === lastShiftPhase) return;
+            lastShiftPhase = phase;
+
+            if (phase === 0) {
               if (typeof setDockState === 'function') setDockState('HOME', true);
-              const pillLabel = document.getElementById('pillLabel');
-              if (pillLabel) pillLabel.textContent = 'Home';
-              const pill = document.getElementById('pill');
-              if (pill) pill.classList.toggle('light', false);
-            } else if (p < 0.66) {
-              if (typeof setDockState === 'function') setDockState('ABOUT', false); // Light dock in About section
-              const pillLabel = document.getElementById('pillLabel');
-              if (pillLabel) pillLabel.textContent = 'About';
-              const pill = document.getElementById('pill');
-              if (pill) pill.classList.toggle('light', true);
-            } else if (p < 0.85) {
-              if (typeof setDockState === 'function') setDockState('WORK', true);   // Dark dock on dark "On the clock."
-              const pillLabel = document.getElementById('pillLabel');
-              if (pillLabel) pillLabel.textContent = 'Work';
-              const pill = document.getElementById('pill');
-              if (pill) pill.classList.toggle('light', false);
+              if (cachedPillLabel) cachedPillLabel.textContent = 'Home';
+              if (cachedPill) cachedPill.classList.toggle('light', false);
+            } else if (phase === 1) {
+              if (typeof setDockState === 'function') setDockState('ABOUT', false);
+              if (cachedPillLabel) cachedPillLabel.textContent = 'About';
+              if (cachedPill) cachedPill.classList.toggle('light', true);
+            } else if (phase === 2) {
+              if (typeof setDockState === 'function') setDockState('WORK', true);
+              if (cachedPillLabel) cachedPillLabel.textContent = 'Work';
+              if (cachedPill) cachedPill.classList.toggle('light', false);
             } else {
-              if (typeof setDockState === 'function') setDockState('WORK', false);  // Light dock on paper "On the clock." & "Client Projects"
-              const pillLabel = document.getElementById('pillLabel');
-              if (pillLabel) pillLabel.textContent = 'Work';
-              const pill = document.getElementById('pill');
-              if (pill) pill.classList.toggle('light', true);
+              if (typeof setDockState === 'function') setDockState('WORK', false);
+              if (cachedPillLabel) cachedPillLabel.textContent = 'Work';
+              if (cachedPill) cachedPill.classList.toggle('light', true);
             }
           }
         }
@@ -678,14 +678,18 @@
                   wordSpan.className = 'about-anim-word';
                   wordSpan.style.display = 'inline-block';
                   wordSpan.style.whiteSpace = 'nowrap';
-                  for (const ch of part) {
-                    const charSpan = document.createElement('span');
-                    charSpan.className = 'about-anim-char';
-                    charSpan.style.display = 'inline-block';
-                    charSpan.style.willChange = 'opacity, transform';
-                    charSpan.textContent = ch;
-                    wordSpan.appendChild(charSpan);
-                    chars.push(charSpan);
+                  if (isCompactPerf) {
+                    wordSpan.textContent = part;
+                    chars.push(wordSpan);
+                  } else {
+                    for (const ch of part) {
+                      const charSpan = document.createElement('span');
+                      charSpan.className = 'about-anim-char';
+                      charSpan.style.display = 'inline-block';
+                      charSpan.textContent = ch;
+                      wordSpan.appendChild(charSpan);
+                      chars.push(charSpan);
+                    }
                   }
                   frag.appendChild(wordSpan);
                 }
@@ -767,18 +771,17 @@
       // Phase 4: 0.58 -> 0.61 Hold flat while reading team section
       shiftTl.to({}, { duration: 0.03 }, 0.58);
 
-      // Phase 5: 0.61 -> 0.66 Card lifts off and tilts into 3D perspective with rounded corners & shadow
-      shiftTl.to(
-        faceEnter,
-        {
-          transform: 'perspective(1400px) rotate(-4.5deg) rotateY(18deg) scale(0.72)',
-          borderRadius: '26px',
-          boxShadow: '0 3.5rem 7rem rgba(2, 2, 6, 0.62)',
-          ease: 'power2.inOut',
-          duration: 0.05
-        },
-        0.61
-      );
+      // Phase 5: 0.61 -> 0.66 Card lifts off and tilts into 3D perspective with rounded corners
+      const liftProps = {
+        transform: 'perspective(1400px) rotate(-4.5deg) rotateY(18deg) scale(0.72)',
+        borderRadius: '26px',
+        ease: 'power2.inOut',
+        duration: 0.05
+      };
+      if (!isCompactPerf) {
+        liftProps.boxShadow = '0 3.5rem 7rem rgba(2, 2, 6, 0.62)';
+      }
+      shiftTl.to(faceEnter, liftProps, 0.61);
 
       // Phase 6: 0.66 -> 0.70 Front face flips edge-on (18deg -> 90deg)
       shiftTl.to(
@@ -1944,10 +1947,16 @@
 
   function initAsciiNightCanvas(canvas) {
     let isVisible = false;
+    let starRafId = null;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         isVisible = e.isIntersecting;
-        if (isVisible) if (isVisible) requestAnimationFrame(renderStars);
+        if (isVisible && !starRafId) {
+          starRafId = requestAnimationFrame(renderStars);
+        } else if (!isVisible && starRafId) {
+          cancelAnimationFrame(starRafId);
+          starRafId = null;
+        }
       });
     }, { rootMargin: '200px' });
     observer.observe(canvas);
@@ -1974,8 +1983,11 @@
     }
 
     function renderStars() {
+      if (!isVisible) {
+        starRafId = null;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
-      ctx.font = '12px monospace';
 
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
@@ -1986,10 +1998,8 @@
         ctx.fillText(s.char, s.x, s.y);
       }
 
-      requestAnimationFrame(renderStars);
+      starRafId = requestAnimationFrame(renderStars);
     }
-
-    renderStars();
 
     window.addEventListener('resize', () => {
       width = canvas.width = canvas.offsetWidth || window.innerWidth;

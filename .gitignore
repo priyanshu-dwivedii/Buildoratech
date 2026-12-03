@@ -35,9 +35,7 @@
 !assets/js/gsap.min.js
 !assets/js/jquery.min.js
 !assets/js/lenis.min.js
-!assets/js/sanctuary_webgl.js
 !assets/js/suho_interactions.js
-!assets/js/three.min.js
 
 !assets/fonts/
 !assets/fonts/figtree/
