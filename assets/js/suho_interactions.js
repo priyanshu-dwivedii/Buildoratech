@@ -102,6 +102,7 @@
 
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
         lenisInstance.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => {
           lenisInstance.raf(time * 1000);
@@ -414,11 +415,13 @@
       gsap.set(heroPortal, { autoAlpha: 0 });
     }
 
+    const isCompactPerf = window.matchMedia('(max-width: 991px), (pointer: coarse)').matches;
+
     if (faceEnter) {
       gsap.set(faceEnter, {
         transformOrigin: '50% 50%',
         transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(0.48)',
-        filter: 'blur(10px)',
+        filter: isCompactPerf ? 'none' : 'blur(10px)',
         opacity: 0,
         borderRadius: '26px',
         boxShadow: '0 0 0 rgba(0, 0, 0, 0)',
@@ -483,7 +486,7 @@
           trigger: aboutSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.8,
+          scrub: isCompactPerf ? 0.18 : 0.8,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
@@ -550,16 +553,10 @@
       }
       const targetsToFade = [heroCopy, heroCredit].filter(Boolean);
       if (targetsToFade.length > 0) {
-        shiftTl.to(
-          targetsToFade,
-          {
-            opacity: 0,
-            filter: 'blur(8px)',
-            ease: 'power2.in',
-            duration: 0.06
-          },
-          0.28
-        );
+        const fadeProps = isCompactPerf
+          ? { opacity: 0, y: -14, ease: 'power2.in', duration: 0.06 }
+          : { opacity: 0, filter: 'blur(8px)', ease: 'power2.in', duration: 0.06 };
+        shiftTl.to(targetsToFade, fadeProps, 0.28);
       }
       if (heroKeep) {
         shiftTl.to(heroKeep, { opacity: 1, duration: 0.03 }, 0.01);
@@ -632,18 +629,15 @@
         );
       }
       if (faceEnter) {
-        shiftTl.to(
-          faceEnter,
-          {
-            transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(1)',
-            filter: 'blur(0px)',
-            opacity: 1,
-            borderRadius: '0px',
-            ease: 'power2.out',
-            duration: 0.09
-          },
-          0.35
-        );
+        const enterProps = {
+          transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(1)',
+          opacity: 1,
+          borderRadius: '0px',
+          ease: 'power2.out',
+          duration: 0.09
+        };
+        if (!isCompactPerf) enterProps.filter = 'blur(0px)';
+        shiftTl.to(faceEnter, enterProps, 0.35);
       }
       if (heroPortal) {
         shiftTl.to(
