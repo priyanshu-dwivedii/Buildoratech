@@ -6,14 +6,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf9">
-  <meta name="description" content="Buildora Tech is a web and AI engineering studio crafting custom websites, AI agents, CMS setups, and automation systems.">
+  <meta name="description"
+    content="Buildora Tech is a web and AI engineering studio crafting custom websites, AI agents, CMS setups, and automation systems.">
   <title>Buildora Tech — Imagine. Build. Evolve.</title>
   <link rel="icon" type="image/png" href="./assets/img/favicon.png">
   <link rel="apple-touch-icon" href="./assets/img/favicon.png">
   <link rel="preload" as="image" href="./frames-mobile/000.webp" media="(max-width: 768px)" fetchpriority="high">
   <link rel="preload" as="image" href="./frames/000.webp" media="(min-width: 769px)" fetchpriority="high">
-  <link rel="preload" as="style" href="./assets/css/bundle.min.css?v=1.0" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="./assets/css/bundle.min.css?v=1.0"></noscript>
+  <link rel="preload" as="style" href="./assets/css/bundle.min.css?v=1.0"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="./assets/css/bundle.min.css?v=1.0">
+  </noscript>
 
   <!-- Google Fonts (non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -976,7 +980,7 @@
                   <div class="client-coverflow-card" data-index="1" data-glow="rgba(59, 130, 246, 0.45)">
                     <div class="coverflow-card-inner"
                       style="background: radial-gradient(circle at 50% 40%, #243e61 0%, #15263d 75%, #0c1726 100%);">
-                      <img src="./assets/img/okira-logo.png" alt="Okira Sports Logo" class="coverflow-card-media"
+                      <img src="./assets/img/okira-logo.webp" alt="Okira Sports Logo" class="coverflow-card-media"
                         loading="lazy"
                         style="object-fit: contain !important; width: 82% !important; height: auto !important; top: 41% !important; left: 50% !important; right: auto !important; bottom: auto !important; transform: translate(-50%, -50%) !important; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 94%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 94%);">
                       <div class="coverflow-card-scrim">
@@ -1078,8 +1082,7 @@
 
               <!-- 01: Kissa Coffee -->
               <a href="https://kissacoffeee.netlify.app" target="_blank" rel="noopener noreferrer" class="gallery-item"
-                style="--item-color: #d8894d; --item-image: url('./assets/img/kissa-coffee.jpg');"
-                aria-label="Kissa Coffee">
+                style="--item-color: #d8894d; --item-image: url('./assets/img/kissa-coffee.jpg');">
                 <img src="./assets/img/kissa-coffee.jpg" alt="Kissa Coffee" class="gallery-item-bg" loading="eager" />
                 <div class="item-content">
                   <span class="item-number">01</span>
@@ -1089,7 +1092,7 @@
 
               <!-- 02: Pehnaava -->
               <a href="https://pehnaava.netlify.app" target="_blank" rel="noopener noreferrer" class="gallery-item"
-                style="--item-color: #d4af37; background: #f3f2ee;" aria-label="Pehnaava">
+                style="--item-color: #d4af37; background: #f3f2ee;">
                 <div class="gallery-item-bg pehnaava-vector-logo"
                   style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 42px; background: #f3f2ee; width: 100%; height: 100%;">
                   <svg viewBox="0 0 120 110" width="92" height="84" fill="none" aria-hidden="true"
@@ -1112,8 +1115,7 @@
 
               <!-- 03: Haven -->
               <a href="https://havennn.netlify.app" target="_blank" rel="noopener noreferrer" class="gallery-item"
-                style="--item-color: #34d399; --item-image: url('./assets/img/haven-real-estate.jpg');"
-                aria-label="Haven">
+                style="--item-color: #34d399; --item-image: url('./assets/img/haven-real-estate.jpg');">
                 <img src="./assets/img/haven-real-estate.jpg" alt="Haven" class="gallery-item-bg" loading="eager" />
                 <div class="item-content">
                   <span class="item-number">03</span>
@@ -1163,7 +1165,7 @@
             <figure class="client-trust-module-scss-module__Quy3sa__creatorPortrait" data-creator-portrait="true"
               data-creator-visual="true">
               <img alt="Okira Sports" loading="lazy" width="160" height="160" decoding="async" data-nimg="1"
-                style="color:transparent" src="./assets/img/okira-logo.png" />
+                style="color:transparent" src="./assets/img/okira-logo.webp" />
             </figure>
             <div class="client-trust-module-scss-module__Quy3sa__creatorIdentity" data-creator-identity="true">
               <p class="client-trust-module-scss-module__Quy3sa__creatorName" translate="no" data-creator-name="true"
@@ -1878,7 +1880,7 @@
         lastCanvasWidth = innerWidth;
         size();
       }, { passive: true });
-      size();
+      requestAnimationFrame(size);
 
       /* ---- scramble word swap ---- */
       const GL = '!<>-_\\/[]{}=+*^?#abcdefghijklmnop'; let scr = 0;
