@@ -1880,7 +1880,7 @@
         lastCanvasWidth = innerWidth;
         size();
       }, { passive: true });
-      requestAnimationFrame(size);
+      size();
 
       /* ---- scramble word swap ---- */
       const GL = '!<>-_\\/[]{}=+*^?#abcdefghijklmnop'; let scr = 0;
