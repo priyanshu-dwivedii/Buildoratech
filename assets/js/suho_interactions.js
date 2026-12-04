@@ -17,6 +17,16 @@
 
   const isCompactPerf = window.matchMedia('(max-width: 991px), (pointer: coarse)').matches;
 
+  let lenisInstance = null;
+  let currentDockLabel = '';
+  let currentDockDark = null;
+  let cachedDockPill = null;
+  let cachedDockEl = null;
+  let cachedHeroPill = null;
+  let cachedHeroPillLabel = null;
+  let cachedCardSection = null;
+  let dockCacheReady = false;
+
   // Wait for document to be ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -45,20 +55,10 @@
   /* ==========================================================================
      1. LENIS SMOOTH MOMENTUM SCROLLING
      ========================================================================== */
-  let lenisInstance = null;
-
 
   /* ==========================================================================
      GLOBAL DOCK MANAGER (Zero DOM Thrashing & Cached State)
      ========================================================================== */
-  let currentDockLabel = '';
-  let currentDockDark = null;
-  let cachedDockPill = null;
-  let cachedDockEl = null;
-  let cachedHeroPill = null;
-  let cachedHeroPillLabel = null;
-  let cachedCardSection = null;
-  let dockCacheReady = false;
 
   function setDockState(label, isDark) {
     if (currentDockLabel === label && currentDockDark === isDark) return;
