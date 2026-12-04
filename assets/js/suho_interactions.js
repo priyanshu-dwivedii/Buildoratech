@@ -35,18 +35,27 @@
   }
 
   function init() {
-    console.log("SUHO INIT RUNNING...");
     try {
       initLenisScroll();
       initHeroSection();
-      initAboutAnimations();
-      initSelectedWorksMoviola();
-      initShortsFlipAndPersonal();
-      initPersonalFilms();
-      initClientsSection();
       initContactSection();
       initFloatingDockAndModal();
-      console.log("SUHO INIT COMPLETED SUCCESSFULLY!");
+
+      // Defer below-the-fold ScrollTrigger & DOM-splitting setup by 1 frame to avoid forced reflow during initial paint/LCP
+      requestAnimationFrame(() => {
+        try {
+          initAboutAnimations();
+          initSelectedWorksMoviola();
+          initShortsFlipAndPersonal();
+          initPersonalFilms();
+          initClientsSection();
+          if (typeof ScrollTrigger !== 'undefined') {
+            window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+          }
+        } catch (err) {
+          console.error("SUHO DEFERRED INIT ERROR:", err);
+        }
+      });
     } catch (e) {
       console.error("SUHO INIT ERROR:", e);
     }
