@@ -41,21 +41,33 @@
       initContactSection();
       initFloatingDockAndModal();
 
-      // Defer below-the-fold ScrollTrigger & DOM-splitting setup by 1 frame to avoid forced reflow during initial paint/LCP
-      requestAnimationFrame(() => {
-        try {
-          initAboutAnimations();
-          initSelectedWorksMoviola();
-          initShortsFlipAndPersonal();
-          initPersonalFilms();
-          initClientsSection();
-          if (typeof ScrollTrigger !== 'undefined') {
+      // Stagger below-the-fold ScrollTrigger & DOM-splitting setup across separate tasks
+      // so no single task exceeds 50ms (keeps TBT near 0ms while preserving all animations)
+      const deferredQueue = [
+        initAboutAnimations,
+        initSelectedWorksMoviola,
+        initShortsFlipAndPersonal,
+        initPersonalFilms,
+        initClientsSection
+      ];
+      let qi = 0;
+      function runNextInit() {
+        if (qi < deferredQueue.length) {
+          try {
+            deferredQueue[qi++]();
+          } catch (err) {
+            console.error("SUHO DEFERRED INIT ERROR:", err);
+          }
+          setTimeout(runNextInit, 0);
+        } else if (typeof ScrollTrigger !== 'undefined') {
+          if (document.readyState === 'complete') {
+            ScrollTrigger.refresh();
+          } else {
             window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
           }
-        } catch (err) {
-          console.error("SUHO DEFERRED INIT ERROR:", err);
         }
-      });
+      }
+      requestAnimationFrame(() => setTimeout(runNextInit, 0));
     } catch (e) {
       console.error("SUHO INIT ERROR:", e);
     }
@@ -1119,7 +1131,7 @@
     shortsRunway.querySelectorAll('video').forEach((v) => {
       v.muted = true;
       v.loop = true;
-      v.play().catch(() => {});
+      v.play().catch(() => { });
     });
 
     // Strip hover video play
@@ -1131,7 +1143,7 @@
         strip.style.transform = 'translateY(-8px) scale(1.02)';
         strip.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1)';
         video.muted = true;
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       });
 
       strip.addEventListener('pointerleave', () => {
@@ -1144,8 +1156,8 @@
     const coverflowStage = shortsRunway.querySelector('#client-coverflow-stage');
     let cards = [];
     let activeIndex = 0;
-    let updateCoverflow = function() {};
-    let goToCard = function() {};
+    let updateCoverflow = function () { };
+    let goToCard = function () { };
     let flipTl = null;
 
     if (coverflowStage) {
@@ -1156,7 +1168,7 @@
       const nextBtn = shortsRunway.querySelector('#client-projects-next');
       activeIndex = 0;
 
-      updateCoverflow = function(newIndex) {
+      updateCoverflow = function (newIndex) {
         if (cards.length === 0) return;
         activeIndex = (newIndex + cards.length) % cards.length;
         const isMobile = window.innerWidth <= 768;
@@ -1234,7 +1246,7 @@
         });
       };
 
-      goToCard = function(targetIdx) {
+      goToCard = function (targetIdx) {
         if (cards.length === 0) return;
         const clamped = Math.max(0, Math.min(cards.length - 1, targetIdx));
         updateCoverflow(clamped);
@@ -1320,14 +1332,14 @@
         startX = e.clientX;
         isPointerDown = true;
         if (e.pointerType !== 'touch') {
-          try { coverflowStage.setPointerCapture(e.pointerId); } catch (_) {}
+          try { coverflowStage.setPointerCapture(e.pointerId); } catch (_) { }
         }
       });
 
       coverflowStage.addEventListener('pointerup', (e) => {
         if (!isPointerDown) return;
         isPointerDown = false;
-        try { coverflowStage.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { coverflowStage.releasePointerCapture(e.pointerId); } catch (_) { }
         const diff = e.clientX - startX;
         if (Math.abs(diff) > 35) {
           if (diff < 0) goToCard(activeIndex + 1);
