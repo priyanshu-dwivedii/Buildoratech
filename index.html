@@ -1810,15 +1810,15 @@
           im.src = FRAMES + String(i).padStart(3, '0') + EXT;
         });
       }
-      (async () => {
-        await load(0);
-        draw(0);
-        // Prioritize key stride frames + door frame, then load remaining frames in parallel batches
-        const priority = [DOOR_FRAME];
+      let batchStarted = false;
+      function startRemainingFrames() {
+        if (batchStarted) return;
+        batchStarted = true;
+        const priority = [];
         for (let i = 8; i < COUNT; i += 8) {
           if (i !== DOOR_FRAME) priority.push(i);
         }
-        const seen = new Set([0, ...priority]);
+        const seen = new Set([0, DOOR_FRAME, ...priority]);
         const rest = [];
         for (let i = 1; i < COUNT; i++) {
           if (!seen.has(i)) rest.push(i);
@@ -1832,7 +1832,22 @@
             await load(next);
           }
         }
-        await Promise.all(Array.from({ length: concurrency }, worker));
+        Promise.all(Array.from({ length: concurrency }, worker));
+      }
+
+      ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, startRemainingFrames, { once: true, passive: true });
+      });
+
+      (async () => {
+        await load(0);
+        draw(0);
+        await load(DOOR_FRAME);
+        if (window.scrollY > 5) {
+          startRemainingFrames();
+        } else {
+          setTimeout(startRemainingFrames, 2500);
+        }
       })();
 
       let lastCanvasWidth = innerWidth;
