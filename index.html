@@ -11,8 +11,7 @@
   <title>Buildora Tech — Imagine. Build. Evolve.</title>
   <link rel="icon" type="image/png" href="./assets/img/favicon.png">
   <link rel="apple-touch-icon" href="./assets/img/favicon.png">
-  <link rel="preload" as="image" href="./frames-mobile/000.webp" media="(max-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./frames/000.webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./frames/000.webp" fetchpriority="high">
   <link rel="preload" as="style" href="./assets/css/bundle.min.css?v=1.0"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
@@ -1740,7 +1739,7 @@
       const isMobilePerf = matchMedia('(max-width: 768px), (pointer: coarse)').matches;
       const isFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
       /* ---------- EDIT THESE ---------- */
-      const FRAMES = isMobilePerf ? './frames-mobile/' : './frames/', COUNT = 242, EXT = '.webp', DOOR_FRAME = 222;
+      const FRAMES = './frames/', COUNT = 242, EXT = '.webp', DOOR_FRAME = 222;
       const WORDS = [['Custom Websites', 0], ['AI Agents', 80], ['AI Automation', 160]]; // [text, frame it appears at]
       const root = document.getElementById('bh'), $ = s => root.querySelector(s);
       const hero = $('.hero'), cv = $('canvas'), ctx = cv.getContext('2d', { alpha: false });
@@ -1758,7 +1757,7 @@
         const ih = im ? (im.naturalHeight || im.height) : 0;
         if (!im || !iw || !ih) return;
         const w = innerWidth, h = innerHeight;
-        const d = isMobilePerf ? 1 : Math.min(devicePixelRatio || 1, 2);
+        const d = Math.min(devicePixelRatio || 1, 2);
         const doorCanvasLeft = document.getElementById('doorCanvasLeft');
         const doorCanvasRight = document.getElementById('doorCanvasRight');
         if (doorCanvasLeft && doorCanvasRight) {
@@ -1860,8 +1859,10 @@
 
       let lastCanvasWidth = innerWidth;
       function size() {
-        const d = isMobilePerf ? 1 : Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+        const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
         cv.width = w * d; cv.height = h * d; drawn = -1;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         doorCanvasesDrawn = false;
         updateDoorCanvases();
         draw(0);
