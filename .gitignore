@@ -8,6 +8,7 @@
 !terms.html
 !styles.css
 !script.js
+!script.min.js
 !api/
 !api/send-enquiry.js
 
@@ -34,9 +35,9 @@
 !assets/js/
 !assets/js/ScrollTrigger.min.js
 !assets/js/gsap.min.js
-!assets/js/jquery.min.js
 !assets/js/lenis.min.js
 !assets/js/suho_interactions.js
+!assets/js/suho_interactions.min.js
 
 !assets/fonts/
 !assets/fonts/figtree/
